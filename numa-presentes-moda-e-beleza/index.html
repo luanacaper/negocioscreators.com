@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nüma · Presentes 3D para marcas de moda e beleza</title>
+<meta name="description" content="Brindes personalizados em impressão 3D, projetados do zero para a identidade da sua marca. Materializamos suas ideias em presentes que marcam.">
+<meta property="og:title" content="Nüma · Presentes que marcam">
+<meta property="og:description" content="Brindes 3D exclusivos para marcas de moda e beleza.">
+<meta property="og:image" content="img/capa-conchas.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--areia:#B48C6C;--areia-esc:#8E6A4E;--creme:#F4ECE1;--creme2:#EADFCF;--tinta:#2B2520;--suave:#6F6259;--linha:#DCCFBE;--r:36px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--tinta);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.1}
+em{font-style:italic;color:var(--areia-esc)}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--areia-esc);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--tinta);color:var(--creme);border:0;border-radius:999px;padding:16px 28px;font:600 15px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#000}
+.btn.claro{background:var(--creme);color:var(--tinta)}
+/* topo */
+header{position:absolute;inset:0 0 auto;z-index:5;padding:22px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+header img{height:34px;filter:brightness(0) invert(1)}
+header a.mini{color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.6);padding:9px 18px;border-radius:999px;backdrop-filter:blur(6px)}
+/* hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;border-radius:0 0 56px 56px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,37,32,.25) 0%,rgba(43,37,32,.05) 35%,rgba(43,37,32,.78) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:64px;padding-top:120px}
+.hero .eyebrow{color:#F4ECE1}
+.hero h1{font-size:clamp(40px,6.4vw,80px);max-width:900px;margin:14px 0 18px}
+.hero h1 em{color:#F1D9C2}
+.hero p{max-width:560px;font-size:18px;opacity:.92;margin-bottom:28px}
+/* seções */
+section{padding:96px 0}
+.titulo{max-width:680px;margin-bottom:44px}
+.titulo h2{font-size:clamp(32px,4.4vw,52px);margin:10px 0 14px}
+.titulo p{color:var(--suave);font-size:17px}
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.passo{background:#FBF7F1;border:1px solid var(--linha);border-radius:var(--r);padding:30px}
+.passo b{font-family:Fraunces,serif;font-size:44px;font-weight:300;color:var(--areia);display:block;line-height:1;margin-bottom:16px}
+.passo h3{font-size:22px;margin-bottom:8px}
+.passo p{color:var(--suave);font-size:15px}
+/* personalização */
+.perso{background:var(--tinta);color:var(--creme);border-radius:56px;margin:0 12px}
+.perso .titulo p{color:#CDBFB1}
+.perso .eyebrow{color:#D9B595}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.chip{border:1px solid rgba(244,236,225,.18);border-radius:var(--r);padding:24px 20px}
+.chip svg{width:34px;height:34px;margin-bottom:14px;stroke:#D9B595;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chip h3{font-size:19px;margin-bottom:6px}
+.chip p{font-size:14px;color:#CDBFB1}
+.chip.destaque{background:rgba(180,140,108,.16);border-color:rgba(217,181,149,.5)}
+/* catálogo */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;background:#FBF7F1;border:1.5px solid var(--linha);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(43,37,32,.45)}
+.card input{position:absolute;opacity:0;pointer-events:none}
+.card .foto{aspect-ratio:4/5;overflow:hidden;background:var(--creme2);margin:8px 8px 0;border-radius:28px}
+.card .foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .foto img{transform:scale(1.04)}
+.card .txt{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:19px;margin-bottom:4px}
+.card p{font-size:14px;color:var(--suave);flex:1}
+.marcar{margin-top:14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--tinta)}
+.marcar i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--areia);display:grid;place-items:center;transition:.2s;flex:none}
+.marcar i::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.card.on{border-color:var(--areia);box-shadow:0 0 0 3px rgba(180,140,108,.25)}
+.card.on .marcar i{background:var(--areia)}
+.card.on .marcar i::after{opacity:1}
+.card.on .marcar span{font-size:0}.card.on .marcar span::after{content:"Escolhido";font-size:13px}
+.card.zero{background:var(--areia);color:#fff;border-color:var(--areia)}
+.card.zero .foto{background:var(--areia);display:grid;place-items:center}
+.card.zero .foto svg{width:58%;stroke:#F4ECE1;fill:none;stroke-width:9;stroke-linecap:round}
+.card.zero p,.card.zero .marcar{color:#FBF1E6}
+.card.zero .marcar i{border-color:#fff}
+.card.zero.on{box-shadow:0 0 0 3px rgba(43,37,32,.35);border-color:var(--tinta)}
+.card.zero.on .marcar i{background:var(--tinta)}
+.nota{margin-top:18px;font-size:13px;color:var(--suave)}
+/* formulário */
+.form-sec{background:var(--creme2)}
+.form-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.resumo{position:sticky;top:24px}
+.resumo h2{font-size:clamp(32px,4vw,46px);margin:10px 0 16px}
+.resumo p{color:var(--suave)}
+.escolhidos{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.escolhidos span{background:#FBF7F1;border:1px solid var(--linha);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.escolhidos .vazio{background:none;border-style:dashed;color:var(--suave);font-weight:500}
+form{background:#FBF7F1;border:1px solid var(--linha);border-radius:40px;padding:36px}
+fieldset{border:0;margin-bottom:24px}
+legend,label.l{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
+legend small,label.l small{font-weight:500;color:var(--suave)}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label{cursor:pointer}
+.opcoes input{position:absolute;opacity:0}
+.opcoes span{display:inline-block;padding:10px 16px;border-radius:999px;border:1.5px solid var(--linha);font-size:14px;font-weight:600;transition:.15s;background:#fff}
+.opcoes input:checked+span{background:var(--tinta);border-color:var(--tinta);color:var(--creme)}
+.opcoes input:focus-visible+span{outline:2px solid var(--areia);outline-offset:2px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo.full{grid-column:1/-1}
+.campo label{font-size:13px;font-weight:700}
+input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;border:1.5px solid var(--linha);border-radius:999px;padding:13px 20px;font:15px Manrope,sans-serif;background:#fff;color:var(--tinta)}
+input:focus,textarea:focus{outline:none;border-color:var(--areia)}
+textarea{min-height:96px;resize:vertical}
+#ideia-box{display:none}
+#ideia-box.on{display:block}
+.enviar{width:100%;justify-content:center;margin-top:6px;background:#1f7a4d}
+.enviar:hover{background:#17623d}
+.enviar svg{width:20px;height:20px;fill:currentColor}
+.aviso{font-size:12px;color:var(--suave);text-align:center;margin-top:10px}
+.erro{color:#a2402b;font-size:13px;font-weight:600;margin-top:8px;display:none}
+/* barra flutuante */
+.barra{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--tinta);color:var(--creme);border-radius:999px;padding:10px 10px 10px 22px;display:flex;align-items:center;gap:16px;z-index:20;transition:transform .35s;box-shadow:0 16px 40px -14px rgba(0,0,0,.5);font-size:14px;font-weight:600;white-space:nowrap}
+.barra.on{transform:translate(-50%,0)}
+.barra a{background:var(--areia);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px}
+/* ===== animações ===== */
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes onda{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes escreve{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(3px,-2px) rotate(-6deg)}50%{transform:translate(6px,0) rotate(0)}75%{transform:translate(3px,2px) rotate(6deg)}}
+@keyframes scan{0%,100%{transform:translateY(-9px);opacity:0}15%,85%{opacity:1}50%{transform:translateY(9px)}}
+@keyframes desenha{to{stroke-dashoffset:0}}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(31,122,77,.55)}70%{box-shadow:0 0 0 16px rgba(31,122,77,0)}100%{box-shadow:0 0 0 0 rgba(31,122,77,0)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes zoomlento{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes seta{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes rola{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(8px);opacity:.4}}
+.hero>img{animation:zoomlento 9s ease-out both}
+.hero .eyebrow,.hero h1,.hero p,.hero .btn{animation:sobe .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.15s}.hero p{animation-delay:.3s}.hero .btn{animation-delay:.45s}
+.hero .onda-hero{position:absolute;right:6%;top:22%;width:min(220px,30vw);z-index:2;opacity:.9}
+.onda-hero path{stroke:#F4ECE1;stroke-width:10;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:desenha 2.4s .6s ease forwards}
+.onda-hero circle{fill:#F4ECE1;opacity:0;animation:sobe .5s 2.6s forwards}
+.rolar{position:absolute;left:50%;bottom:18px;z-index:3;width:22px;height:34px;border:2px solid rgba(255,255,255,.7);border-radius:12px;margin-left:-11px}
+.rolar::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:rola 1.6s infinite}
+.btn .seta{display:inline-block;animation:seta 1.4s ease-in-out infinite}
+.passo b{animation:flutua 3.2s ease-in-out infinite}
+.passo:nth-child(2) b{animation-delay:.4s}.passo:nth-child(3) b{animation-delay:.8s}
+.chip svg{animation:flutua 3s ease-in-out infinite}
+.chip:nth-child(1) svg{animation:flutua 2.6s ease-in-out infinite}
+.chip:nth-child(2) svg{animation:gira 7s linear infinite}
+.chip:nth-child(3) svg{animation:onda 1.6s ease-in-out infinite}
+.chip:nth-child(5) svg{animation:escreve 2.2s ease-in-out infinite}
+.chip .scan{animation:scan 2s ease-in-out infinite;stroke:#F1D9C2;stroke-width:1.4}
+.chip{transition:transform .25s,background .25s}
+.chip:hover{transform:translateY(-6px);background:rgba(180,140,108,.12)}
+.card.zero .foto svg path:first-child{stroke-dasharray:260;stroke-dashoffset:260}
+.card.zero.visto .foto svg path:first-child{animation:desenha 2s ease forwards}
+.card.zero .foto svg path+path{transform-origin:103px 19px;animation:gira 6s linear infinite}
+.card.on .marcar i{animation:pop .35s ease}
+.enviar{animation:pulso 2.2s infinite}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visto{opacity:1;transform:none}
+.barra.on{animation:flutua 2.8s ease-in-out infinite}
+.barra.on{transform:translate(-50%,0)}
+@keyframes flutuabarra{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+.barra.on{animation:flutuabarra 2.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.onda-hero path{stroke-dashoffset:0}.onda-hero circle{opacity:1}}
+footer{padding:44px 0;text-align:center;color:var(--suave);font-size:13px}
+footer img{height:28px;margin:0 auto 14px;opacity:.85}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.chips{grid-template-columns:repeat(2,1fr)}.chip.destaque{grid-column:1/-1}.form-box{grid-template-columns:1fr}.resumo{position:static}}
+@media (max-width:640px){section{padding:68px 0}.passos{grid-template-columns:1fr}.grid{gap:12px}.card .txt{padding:12px 13px 14px}.card h3{font-size:16px}.card p{font-size:13px}.campos{grid-template-columns:1fr}form{padding:22px}.hero{min-height:88vh}.hero p{font-size:16px}header img{height:28px}}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+textarea{border-radius:24px!important}
+.resumo{border-radius:36px}
+.nota{border-radius:24px}
+@media (max-width:700px){.hero{border-radius:0 0 36px 36px}.perso{border-radius:36px;margin:0 8px}form{border-radius:32px;padding:24px}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><img src="img/numa-logo.svg" alt="Nüma"><a class="mini" href="#pedido">Fazer orçamento</a></div></header>
+
+<div class="hero">
+  <img src="img/capa-conchas.jpg" alt="Porta-joias em formato de concha, impressos em 3D, com o nome da marca em relevo">
+  <div class="wrap">
+    <span class="eyebrow">Brindes 3D · Moda e beleza</span>
+    <h1>Materializamos suas ideias em <em>presentes que marcam.</em></h1>
+    <p>Brindes personalizados em impressão 3D, projetados do zero para a identidade da sua marca. Nada de peça de catálogo genérica: cada projeto é exclusivo.</p>
+    <a class="btn claro" href="#catalogo">Ver modelos e montar meu pedido <span class="seta">→</span></a>
+  </div>
+  <svg class="onda-hero" viewBox="0 0 120 70" aria-hidden="true"><path d="M12 58V44C12 24 22 14 34 14s20 10 20 22v8c0 10 8 14 14 14s14-4 14-14V18"/><circle cx="62" cy="6" r="5"/><circle cx="80" cy="6" r="5"/></svg>
+  <span class="rolar" aria-hidden="true"></span>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Da ideia da sua marca <em>até a mão da sua cliente</em></h2>
+      <p>Você escolhe um modelo que gostou ou traz uma ideia nova. A gente modela o projeto em 3D com a cara da sua marca e só produz depois da sua aprovação.</p>
+    </div>
+    <div class="passos">
+      <div class="passo"><b>01</b><h3>Você escolhe</h3><p>Marque abaixo os modelos que gostou ou peça um projeto do zero. Diga quantas unidades e para quando.</p></div>
+      <div class="passo"><b>02</b><h3>A gente projeta</h3><p>Modelamos a peça exclusiva com logo, cores e formato da sua marca. Você aprova o projeto antes de imprimir.</p></div>
+      <div class="passo"><b>03</b><h3>Produzimos e entregamos</h3><p>Impressão 3D com acabamento caprichado, pronta para encantar na compra, no evento ou no recebido.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="perso">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Personalização</span>
+      <h2>Tudo com a <em>identidade da sua marca</em></h2>
+      <p>O brinde vira uma extensão da marca, e não só um mimo.</p>
+    </div>
+    <div class="chips">
+      <div class="chip"><svg viewBox="0 0 24 24"><path d="M4 18h16M7 14l3-8 4 8M8.5 11h5"/></svg><h3>Logo em relevo</h3><p>Seu logo ou monograma gravado em alto ou baixo relevo.</p></div>
+      <div class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16"/></svg><h3>Cores da marca</h3><p>Filamentos nos tons da sua paleta: nude, creme, rosa, verde, preto…</p></div>
+      <div class="chip"><svg viewBox="0 0 24 24"><path d="M4 12c2-5 5-5 8 0s6 5 8 0"/></svg><h3>Formato exclusivo</h3><p>Concha, onda, oval, frasco: o formato que conta a história da marca.</p></div>
+      <div class="chip destaque"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/><line class="scan" x1="2" y1="12" x2="22" y2="12"/></svg><h3>QR code da marca</h3><p>QR code na peça, levando para o Instagram, o site, o catálogo ou um cupom.</p></div>
+      <div class="chip"><svg viewBox="0 0 24 24"><path d="M5 19l3-1 10-10-2-2L6 16z"/><path d="M14 6l2 2"/></svg><h3>Nome da cliente</h3><p>Nome ou mensagem individual em cada peça, para um presente único.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="titulo">
+      <span class="eyebrow">Catálogo de ideias</span>
+      <h2>Toque nos modelos <em>que você gostou</em></h2>
+      <p>Pode marcar mais de um. Cada peça é refeita com o logo, as cores e o formato da sua marca. Se nenhum combinar, escolha o projeto do zero.</p>
+    </div>
+    <div class="grid" id="grid">
+      <label class="card"><input type="checkbox" name="modelo" value="Porta-joias concha"><div class="foto"><img loading="lazy" src="img/concha-porta-joias.jpg" alt="Porta-joias em formato de concha"></div><div class="txt"><h3>Porta-joias concha</h3><p>Concha canelada com o nome da marca no verso. O favorito do verão.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Bandeja orgânica ondulada"><div class="foto"><img loading="lazy" src="img/bandeja-organica.jpg" alt="Bandeja de joias com borda ondulada"></div><div class="txt"><h3>Bandeja orgânica</h3><p>Borda em onda, logo em relevo no canto. Elegante na penteadeira.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Bandeja oval com monograma"><div class="foto"><img loading="lazy" src="img/bandeja-oval.jpg" alt="Bandeja oval com monograma"></div><div class="txt"><h3>Bandeja oval</h3><p>Linhas limpas e monograma da marca. Para joias, anéis e maquiagem.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Porta-joias canelado redondo"><div class="foto"><img loading="lazy" src="img/porta-joias-canelado.jpg" alt="Porta-joias redondo canelado verde"></div><div class="txt"><h3>Porta-joias canelado</h3><p>Redondo, com borda frisada e iniciais da marca no fundo.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Chaveiro porta-anel"><div class="foto"><img loading="lazy" src="img/chaveiro-porta-anel.jpg" alt="Chaveiro estojo porta-anel"></div><div class="txt"><h3>Chaveiro porta-anel</h3><p>Estojinho com dobradiça e corrente: guarda anéis e brincos na bolsa.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Chaveiro porta-hidratante"><div class="foto"><img loading="lazy" src="img/chaveiro-hidratante.jpg" alt="Chaveiro porta-hidratante redondo rosa"></div><div class="txt"><h3>Chaveiro porta-hidratante</h3><p>Potinho de rosca para balm, hidratante ou amostra do seu produto.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Chaveiro case com tampa"><div class="foto"><img loading="lazy" src="img/chaveiro-case.jpg" alt="Chaveiro com tampa deslizante e frase da marca"></div><div class="txt"><h3>Chaveiro case</h3><p>Tampa deslizante com aquele clique viciante e a frase da sua marca.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Chaveiro porta-joias de viagem"><div class="foto"><img loading="lazy" src="img/chaveiro-porta-joias-viagem.jpg" alt="Porta-joias de viagem"></div><div class="txt"><h3>Porta-joias de viagem</h3><p>Caixinha com tampa que vira chaveiro: brincos sempre na bolsa.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Chaveiro potinho florido"><div class="foto"><img loading="lazy" src="img/chaveiro-potinho-flores.jpg" alt="Potinho florido"></div><div class="txt"><h3>Potinho florido</h3><p>Potinho com flores em relevo e pingente. Cabe balm, gloss ou amostra.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Chaveiro porta-gloss"><div class="foto"><img loading="lazy" src="img/chaveiro-porta-gloss.jpg" alt="Chaveiro porta-gloss"></div><div class="txt"><h3>Porta-gloss</h3><p>Capinha de gloss com corações em relevo e pingente de coração.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Chaveiro boca"><div class="foto"><img loading="lazy" src="img/chaveiro-boca.jpg" alt="Chaveiro boca"></div><div class="txt"><h3>Chaveiro boca</h3><p>Boquinha em relevo, a cara de marcas de make e lábios.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Chaveiro suporte de celular coração"><div class="foto"><img loading="lazy" src="img/chaveiro-suporte-coracao.jpg" alt="Suporte de celular coração"></div><div class="txt"><h3>Suporte de celular coração</h3><p>Chaveiro que abre e vira apoio de celular. Fofo e útil.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Chaveiro suporte de celular dobrável"><div class="foto"><img loading="lazy" src="img/chaveiro-suporte-celular.jpg" alt="Suporte de celular dobrável"></div><div class="txt"><h3>Suporte de celular dobrável</h3><p>Versão básica do apoio de celular, na cor da sua marca.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Copinho com tampa"><div class="foto"><img loading="lazy" src="img/copo-cafe.jpg" alt="Copinho com tampa"></div><div class="txt"><h3>Copinho com tampa</h3><p>Copinho estilo café com o nome da marca. Brinde de evento e lançamento.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card"><input type="checkbox" name="modelo" value="Chaveiro em forma de ar-condicionado"><div class="foto"><img loading="lazy" src="img/chaveiro-ar-condicionado.jpg" alt="Chaveiro em forma de ar-condicionado com logo"></div><div class="txt"><h3>Chaveiro no formato do seu produto</h3><p>Aqui, um ar-condicionado em miniatura com o logo. A gente desenvolve o formato que a sua marca quiser.</p><div class="marcar"><i></i><span>Gostei</span></div></div></label>
+      <label class="card zero"><input type="checkbox" name="zero" id="zero" value="Projeto do zero"><div class="foto"><svg viewBox="0 0 120 70"><path d="M12 58V44C12 24 22 14 34 14s20 10 20 22v8c0 10 8 14 14 14s14-4 14-14V18"/><path d="M98 14l10 10M108 14l-10 10" stroke-width="6"/></svg></div><div class="txt"><h3>Projeto do zero</h3><p>Uma peça inédita, criada só para a sua marca a partir da sua ideia.</p><div class="marcar"><i></i><span>Quero esse</span></div></div></label>
+    </div>
+    <p class="nota">Fotos ilustrativas de referência de modelos que podemos desenvolver. As marcas que aparecem nas peças não são clientes Nüma: no seu pedido, entra a sua.</p>
+  </div>
+</section>
+
+<section class="form-sec" id="pedido">
+  <div class="wrap form-box">
+    <div class="resumo">
+      <span class="eyebrow">Orçamento</span>
+      <h2>Vamos materializar <em>a sua ideia?</em></h2>
+      <p>Preencha em 1 minuto. Ao enviar, o pedido abre direto no nosso WhatsApp com tudo o que você escolheu.</p>
+      <div class="escolhidos" id="escolhidos"><span class="vazio">Nenhum modelo marcado ainda</span></div>
+    </div>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Que tipo de projeto?</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="tipo" value="Gostei de modelos do catálogo" checked><span>Gostei de modelos do catálogo</span></label>
+          <label><input type="radio" name="tipo" value="Quero um projeto do zero"><span>Quero um projeto do zero</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset id="ideia-box">
+        <label class="l" for="ideia">Conte a sua ideia <small>(formato, uso, inspiração)</small></label>
+        <textarea id="ideia" name="ideia" placeholder="Ex.: porta-batom no formato do nosso frasco, para mandar nos recebidos de influenciadoras"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Quantas unidades, em média?</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="qtd" value="até 30"><span>até 30</span></label>
+          <label><input type="radio" name="qtd" value="30 a 50"><span>30 a 50</span></label>
+          <label><input type="radio" name="qtd" value="50 a 100"><span>50 a 100</span></label>
+          <label><input type="radio" name="qtd" value="100 a 300"><span>100 a 300</span></label>
+          <label><input type="radio" name="qtd" value="mais de 300"><span>mais de 300</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Personalização <small>(marque o que quiser)</small></legend>
+        <div class="opcoes">
+          <label><input type="checkbox" name="perso" value="Logo em relevo" checked><span>Logo em relevo</span></label>
+          <label><input type="checkbox" name="perso" value="QR code da marca"><span>QR code da marca</span></label>
+          <label><input type="checkbox" name="perso" value="Cores da marca"><span>Cores da marca</span></label>
+          <label><input type="checkbox" name="perso" value="Nome da cliente em cada peça"><span>Nome da cliente</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <div class="campos">
+          <div class="campo"><label for="nome">Seu nome *</label><input type="text" id="nome" name="nome" autocomplete="name"></div>
+          <div class="campo"><label for="marca">Nome da marca *</label><input type="text" id="marca" name="marca" autocomplete="organization"></div>
+          <div class="campo"><label for="whats">WhatsApp *</label><input type="tel" id="whats" name="whats" autocomplete="tel" placeholder="(62) 90000-0000"></div>
+          <div class="campo"><label for="insta">Instagram da marca</label><input type="text" id="insta" name="insta" placeholder="@suamarca"></div>
+          <div class="campo"><label for="cidade">Cidade</label><input type="text" id="cidade" name="cidade" autocomplete="address-level2"></div>
+          <div class="campo"><label for="prazo">Para quando?</label><input type="text" id="prazo" name="prazo" placeholder="Ex.: lançamento em março"></div>
+          <div class="campo full"><label for="obs">Algo mais? <small style="font-weight:500;color:var(--suave)">(opcional)</small></label><textarea id="obs" name="obs" placeholder="Ocasião, público, faixa de investimento…"></textarea></div>
+        </div>
+      </fieldset>
+
+      <button class="btn enviar" type="submit"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Enviar pedido pelo WhatsApp</button>
+      <p class="erro" id="erro">Preencha seu nome, o nome da marca e o WhatsApp.</p>
+      <p class="aviso">Abre o WhatsApp com a mensagem pronta. É só tocar em enviar.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <img src="img/numa-logo.svg" alt="Nüma">
+  Nüma · presentes personalizados em impressão 3D<br>Materializamos suas ideias em presentes que marcam.
+</footer>
+
+<div class="barra" id="barra"><span id="barra-txt">1 modelo marcado</span><a href="#pedido">Continuar →</a></div>
+
+<script>
+const WHATS = "5562993896847";
+const grid = document.getElementById("grid");
+const cards = [...grid.querySelectorAll(".card")];
+const zero = document.getElementById("zero");
+const tipo = () => document.querySelector('input[name="tipo"]:checked').value;
+const ideiaBox = document.getElementById("ideia-box");
+
+function atualizar(){
+  cards.forEach(c => c.classList.toggle("on", c.querySelector("input").checked));
+  const sel = cards.filter(c => !c.classList.contains("zero") && c.querySelector("input").checked).map(c => c.querySelector("input").value);
+  const box = document.getElementById("escolhidos");
+  const itens = [...sel]; if (zero.checked) itens.push("Projeto do zero");
+  box.innerHTML = itens.length ? itens.map(s => `<span>${s}</span>`).join("") : '<span class="vazio">Nenhum modelo marcado ainda</span>';
+  const n = itens.length;
+  document.getElementById("barra-txt").textContent = n === 1 ? "1 escolha marcada" : n + " escolhas marcadas";
+  document.getElementById("barra").classList.toggle("on", n > 0 && !estaNoForm);
+  ideiaBox.classList.toggle("on", zero.checked || tipo() === "Quero um projeto do zero");
+}
+grid.addEventListener("change", e => {
+  if (e.target === zero) document.querySelector(`input[name="tipo"][value="${zero.checked ? "Quero um projeto do zero" : "Gostei de modelos do catálogo"}"]`).checked = true;
+  atualizar();
+});
+document.querySelectorAll('input[name="tipo"]').forEach(r => r.addEventListener("change", () => {
+  zero.checked = tipo() === "Quero um projeto do zero";
+  atualizar();
+}));
+// aparece ao rolar
+document.querySelectorAll(".titulo,.passo,.chip,.card,.resumo,form").forEach((el, i) => {
+  el.classList.add("reveal"); el.style.transitionDelay = (i % 4) * 90 + "ms";
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+let estaNoForm = false;
+new IntersectionObserver(([e]) => { estaNoForm = e.isIntersecting; atualizar(); }, {threshold: .15}).observe(document.getElementById("pedido"));
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const erro = document.getElementById("erro");
+  if (!v("nome") || !v("marca") || v("whats").replace(/\D/g,"").length < 10) { erro.style.display = "block"; return; }
+  erro.style.display = "none";
+  const modelos = cards.filter(c => !c.classList.contains("zero") && c.querySelector("input").checked).map(c => c.querySelector("input").value);
+  const perso = [...document.querySelectorAll('input[name="perso"]:checked')].map(i => i.value);
+  const qtd = (document.querySelector('input[name="qtd"]:checked') || {}).value || "não informado";
+  const linha = (rot, val) => val ? `*${rot}:* ${val}` : null;
+  const blocos = [
+    ["Olá, Nüma! Quero um orçamento de brinde 3D ✨"],
+    [linha("Nome", v("nome")), linha("Marca", v("marca")), linha("WhatsApp", v("whats")), linha("Instagram", v("insta")), linha("Cidade", v("cidade"))],
+    [linha("Tipo", tipo()), linha("Modelos que gostei", modelos.join(", ")), linha("Minha ideia", v("ideia")), linha("Quantidade média", qtd), linha("Personalização", perso.join(", ")), linha("Para quando", v("prazo")), linha("Obs.", v("obs"))]
+  ];
+  const texto = blocos.map(b => b.filter(Boolean).join("\n")).join("\n\n");
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(texto)}`, "_blank");
+});
+atualizar();
+</script>
+</body>
+</html>
