@@ -1,0 +1,23 @@
+/* Tema Pousada Aimê (@pousadaaimemaresias) — estilo aprovado do feed ("6 motivos"):
+   foto cheia + véu escuro, headline Poppins 700 em duas cores (branco + verde-eucalipto), régua verde, kicker creme. */
+@import url("base.css");
+
+:root {
+  --verde: #48B29A; --escuro: #0B1612; --creme: #EDE7D9; --branco: #FFFFFF;
+  --c-princ: var(--verde); --c-dest: var(--verde); --c-apoio: var(--creme); --c-fundo: var(--creme); --c-tinta: var(--escuro); --c-veu: var(--escuro);
+  --f-titulo: "Poppins"; --f-texto: "Poppins"; --f-nota: "Poppins"; --peso-titulo: 700;
+}
+.slide { padding: 96px 80px 82px; }
+.manchete { font-size: 82px; line-height: 1.08; letter-spacing: -.01em; }
+.titulo { font-size: 62px; line-height: 1.1; letter-spacing: -.005em; }
+.sub { font-weight: 400; font-size: 26px; }
+.nota { font-family: "Poppins"; font-weight: 600; font-size: 25px; }
+.regua { width: 56px; height: 4px; border-radius: 2px; background: var(--verde); }
+.rotulo { background: transparent; border: 3px solid var(--verde); color: var(--branco); font-weight: 600; }
+
+.bg-escuro { background: var(--escuro); color: var(--branco); }
+.bg-verde  { background: var(--verde);  color: var(--escuro); }
+.bg-creme  { background: var(--creme);  color: var(--escuro); }
+.bg-branco { background: var(--branco); color: var(--escuro); }
+
+.t-verde { color: var(--verde); } .t-escuro { color: var(--escuro); } .t-creme { color: var(--creme); } .t-branco { color: var(--branco); }

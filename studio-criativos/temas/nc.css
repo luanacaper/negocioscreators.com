@@ -1,0 +1,27 @@
+/* Tema Negócios Creators (marca 2026) para os slides do Studio Criativos.
+   Fonte da verdade da marca: Negocios Creators/marca-2026/GUIA-DE-ESTILO.md
+   Regras: até 3 cores da marca por slide; texto sobre terracota/chocolate = creme;
+   sobre creme/sálvia/mostarda = chocolate; nunca preto puro; sem gradiente, sem neon, sem sombra pesada. */
+@import url("base.css");
+
+@font-face { font-family: "Bricolage"; src: url("../fontes/bricolage.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; font-display: block; }
+@font-face { font-family: "Caveat"; src: url("../fontes/caveat.woff2") format("woff2"); font-weight: 500; font-display: block; }
+
+:root {
+  --terracota: #C8603A; --creme: #F3EBDF; --chocolate: #5A3A2E;
+  --salvia: #9CAF88; --mostarda: #C99A2E; --mostarda-clara: #F3D27A; --branco: #FFFFFF;
+  --c-princ: var(--terracota); --c-dest: var(--mostarda); --c-apoio: var(--salvia); --c-fundo: var(--creme); --c-tinta: var(--chocolate); --c-veu: var(--chocolate);
+  --f-titulo: "Bricolage"; --f-texto: "Bricolage"; --f-nota: "Caveat";
+}
+.manchete { font-stretch: 92%; } .titulo { font-stretch: 94%; } .numero { font-stretch: 85%; }
+
+/* Fundos (texto já vem na cor certa) */
+.bg-terracota { background: var(--terracota); color: var(--creme); }
+.bg-creme     { background: var(--creme);     color: var(--chocolate); }
+.bg-chocolate { background: var(--chocolate); color: var(--creme); }
+.bg-salvia    { background: var(--salvia);    color: var(--chocolate); }
+.bg-mostarda  { background: var(--mostarda);  color: var(--chocolate); }
+
+/* Cores de texto */
+.t-terracota { color: var(--terracota); } .t-creme { color: var(--creme); } .t-chocolate { color: var(--chocolate); }
+.t-salvia { color: var(--salvia); } .t-mostarda { color: var(--mostarda); } .t-mostarda-clara { color: var(--mostarda-clara); }

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#C8603A">
+<title>Studio Criativos · Negócios Creators</title>
+<link rel="icon" href="marca/avatar-terracota.png">
+<link rel="stylesheet" href="studio.css?v=4">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-screenshot@4.6.0/dist/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="temas/nc-blocos.js?v=4"></script>
+</head>
+<body>
+<div id="app" hidden>
+  <header class="topo">
+    <button class="ico-btn so-cel" id="bMenu" title="Carrosséis">☰</button>
+    <img class="topo-logo" src="marca/logo-sem-frase-terracota-transparente.svg" alt="Negócios Creators">
+    <span class="topo-nome">Studio <b>Criativos</b></span>
+    <input id="titulo" class="topo-titulo" placeholder="Nome do carrossel" aria-label="Nome do carrossel">
+    <span id="status" class="status-salvo" aria-live="polite"></span>
+    <div class="pessoas" id="pessoas" aria-label="Quem está aqui"></div>
+    <div class="topo-acoes">
+      <button class="btn-topo" id="bDesfazer" title="Desfazer (Ctrl+Z)">↶</button>
+      <button class="btn-topo" id="bRefazer" title="Refazer (Ctrl+Y)">↷</button>
+      <button class="btn-topo" id="bVer" title="Modo ver: só olhar e comentar">👁 Ver</button>
+      <button class="btn-topo" id="bApresentar" title="Apresentar em tela cheia">▶ Apresentar</button>
+      <button class="btn-topo salvia" id="bConferir" title="Conferir as regras da marca">✓ Conferir marca</button>
+      <button class="btn-topo mostarda" id="bBaixar">⬇ Baixar</button>
+      <button class="btn-topo avatar" id="bConta" title="Conta"></button>
+    </div>
+  </header>
+
+  <aside class="lateral" id="lateral">
+    <div class="lat-cab"><span>Meus carrosséis</span><button class="btn-mini mostarda" id="bNovo">+ Novo</button></div>
+    <input class="lat-busca" id="busca" placeholder="Buscar…" aria-label="Buscar carrossel">
+    <nav id="lista" class="lista-car"></nav>
+    <div class="lat-pe">
+      <span class="pontinhos"><i style="background:#C8603A"></i><i style="background:#C99A2E"></i><i style="background:#9CAF88"></i><i style="background:#F3EBDF"></i></span>
+      o play entre marcas e criadores
+    </div>
+  </aside>
+
+  <main class="tela" id="tela">
+    <div class="tela-vazia" id="vazio" hidden>
+      <svg class="vazio-play" viewBox="0 0 100 100"><path fill="#C8603A" fill-rule="evenodd" d="M50 0A50 50 0 1 1 49.99 0ZM39 29v42l34-21z"/></svg>
+      <h2>Nenhum carrossel aberto</h2>
+      <p>Crie um novo ou abra o exemplo da Negócios Creators.</p>
+      <div class="linha"><button class="btn mostarda" id="bNovo2">+ Novo carrossel</button><button class="btn" id="bExemplo">Abrir exemplo</button></div>
+    </div>
+    <div class="ferramentas" id="ferramentas" hidden></div>
+    <div class="fila" id="fila"></div>
+    <div class="zoom">
+      <button id="zMenos" title="Diminuir">−</button><span id="zVal">40%</span><button id="zMais" title="Aumentar">+</button>
+    </div>
+  </main>
+
+  <aside class="painel" id="painel">
+    <div class="abas" role="tablist">
+      <button class="aba ativa" data-aba="editar" role="tab">Editar</button>
+      <button class="aba" data-aba="adicionar" role="tab">Adicionar</button>
+      <button class="aba" data-aba="camadas" role="tab">Camadas</button>
+      <button class="aba" data-aba="carrossel" role="tab">Carrossel</button>
+      <button class="aba" data-aba="comentarios" role="tab" title="Comentários">💬<span id="nCom" class="n-com" hidden></span></button>
+    </div>
+    <div class="aba-corpo" id="abaEditar"></div>
+    <div class="aba-corpo" id="abaAdicionar" hidden></div>
+    <div class="aba-corpo" id="abaCamadas" hidden></div>
+    <div class="aba-corpo" id="abaCarrossel" hidden></div>
+    <div class="aba-corpo" id="abaComentarios" hidden></div>
+  </aside>
+</div>
+
+<div id="entrada" class="entrada" hidden></div>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="arquivo" accept="image/*" hidden>
+<script src="studio.js?v=4"></script>
+<script src="studio-pro.js?v=4"></script>
+<script src="studio-vetor.js?v=4"></script>
+<script src="studio-junto.js?v=4"></script>
+<script src="studio-importar.js?v=4"></script>
+</body>
+</html>

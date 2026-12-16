@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calendário de stories</title>
+<link rel="icon" href="https://negocioscreators.com/marca/nc-icone-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#5A3A2E; --muted:#8A6E60; --line:#ECE4D8;
+  --mint:#C8603A; --mint-soft:#FBEFD2; --chip:#F6F1EA; --sombra:0 1px 2px rgba(0,0,0,.03),0 6px 18px rgba(90,58,46,.06);
+  --amarelo:#C99A2E; --verde:#6F8A5C;
+  --conexao:#C8603A; --autoridade:#3F6B52; --venda:#B0831F; --rotina:#7A6A9A; --dica:#2F7A8A; --interacao:#A0526B;
+  --display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);font-size:15px;line-height:1.5}
+a{color:var(--mint)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.logo span{font-weight:700;font-size:13px;color:var(--muted);border-left:1px solid var(--line);padding-left:10px}
+.topo{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--chip);border:0;color:var(--ink);border-radius:999px;padding:6px 12px;font:600 12px var(--display);cursor:pointer;text-decoration:none}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.lead{color:var(--muted);margin:0 0 18px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--display);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.semana-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sombra);margin-bottom:16px}
+.semana-card h2{margin:0 0 4px;font-size:19px;font-weight:800}
+.semana-card .meta{color:var(--muted);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;background:var(--chip);color:var(--ink)}
+.tiras{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin:8px 0 6px}
+.tira{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:8px 12px;font:700 13px var(--display);cursor:pointer;text-align:center;min-width:72px}
+.tira small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.tira[aria-pressed=true]{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}
+.tira.hoje small{color:var(--mint)}
+.tira .feito{display:block;font-size:10px;color:var(--muted)}
+.dia{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sombra)}
+.dia-topo{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.dia h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.dia .foco{color:var(--muted);margin:2px 0 0}
+.blocos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media (max-width:760px){.blocos{grid-template-columns:1fr}}
+.bloco{background:var(--bg);border-radius:14px;padding:12px;font-size:13px}
+.bloco b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.bloco ul{margin:0;padding-left:18px}
+.stories{display:flex;flex-direction:column;gap:10px}
+.story{border:1px solid var(--line);border-left:5px solid var(--cor,var(--line));border-radius:14px;padding:12px 14px;background:var(--surface)}
+.story.ok{opacity:.55}
+.s-topo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hora{font-weight:800;font-size:13px;min-width:44px}
+.tipo{font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;color:#fff;background:var(--cor,var(--muted))}
+.passo{font-size:12px;color:var(--muted);font-weight:700}
+.marcar{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.marcar input{width:18px;height:18px;accent-color:var(--mint)}
+.texto{font-size:17px;font-weight:700;margin:8px 0 4px;white-space:pre-wrap}
+.campos{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:13px;margin-top:6px}
+.campos dt{color:var(--muted);font-weight:700}
+.campos dd{margin:0;white-space:pre-wrap}
+.campos a{word-break:break-all}
+.vazio{background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted)}
+.legenda{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin:10px 0 0}
+.legenda span{display:flex;align-items:center;gap:5px}
+.legenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
+@media print{header .topo,.filtros,.tiras,.marcar{display:none}.dia,.semana-card{box-shadow:none}}
+
+h1{color:var(--mint)}
+h1 mark{background:none!important;color:var(--amarelo)!important;padding:0!important}
+.card:nth-of-type(3n+1) h2,.semana-card h2{color:var(--mint)}
+.card:nth-of-type(3n+2) h2{color:var(--verde)}
+.card:nth-of-type(3n) h2{color:var(--amarelo)}
+.card h2 i{color:inherit;opacity:.7}
+.dia h3{color:var(--verde)}
+#tema{display:none}
+.baixar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.baixar a{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid var(--muted);text-decoration:none;color:inherit}
+.baixar a::before{content:'↓ '}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html"><img src="https://negocioscreators.com/marca/nc-simbolo-creme.svg" alt="nc" style="height:28px;width:auto;display:block"><span>Calendário de stories</span></a>
+    <div class="topo">
+      <button class="pill" id="irHoje" type="button">Hoje</button>
+      <a class="pill" href="index.html">Gerar nova semana →</a>
+      <button class="pill" id="tema" type="button">tema</button>
+    </div>
+  </header>
+  <h1 id="titulo">Stories do dia</h1>
+  <p class="lead" id="sub">Siga dia a dia: o que gravar antes, a roupa, e cada story na ordem.</p>
+  <div class="filtros" id="marcas"></div>
+  <div class="filtros" id="semanas"></div>
+  <div id="conteudo"><div class="vazio">Carregando…</div></div>
+  <div class="legenda" id="legenda"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const NOMES = { luhcaper:'@luhcaper', aime:'Pousada Aimê', 'negocios-creators':'@negocioscreators' };
+const MODOS = { dia:'Dia a dia', curta:'Campanha curta', mini:'Mini lançamento', lancamento:'Lançamento' };
+const CORES = { 'conexão':'--conexao', 'autoridade':'--autoridade', 'venda':'--venda', 'rotina':'--rotina', 'dica':'--dica', 'interação':'--interacao' };
+const SEM = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const SEMC = ['dom','seg','ter','qua','qui','sex','sáb'];
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const hojeIso = (() => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); })();
+const params = new URLSearchParams(location.search);
+let indice = [], semanas = {}, marca = params.get('marca') || 'luhcaper', semanaSel = null, diaSel = null;
+
+function esc(t){ return String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function baixar(lista){ return (lista||[]).length ? `<div class="baixar">${lista.map(a => `<a href="${esc(a.url)}" download target="_blank" rel="noopener">${esc(a.nome || 'Baixar')}</a>`).join('')}</div>` : ''; }
+function linkify(t){ return esc(t).replace(/https?:\/\/[^\s)]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`); }
+function dataDe(s){ const [a,m,d] = s.split('-').map(Number); return new Date(a, m-1, d, 12); }
+function br(s){ const [a,m,d] = s.split('-'); return d+'/'+m; }
+function feito(k){ try { return localStorage.getItem('st-ok-'+k) === '1'; } catch(e){ return false; } }
+function marcarFeito(k, v){ try { v ? localStorage.setItem('st-ok-'+k,'1') : localStorage.removeItem('st-ok-'+k); } catch(e){} }
+
+async function carregar(){
+  try {
+    indice = await fetch('dados/semanas.json', {cache:'no-store'}).then(r => r.json());
+  } catch(e) { indice = []; }
+  indice.sort((a,b) => a.inicio < b.inicio ? -1 : 1);
+  if (!indice.some(s => s.marca === marca) && indice.length) marca = indice[indice.length-1].marca;
+  escolherPadrao();
+  render();
+}
+async function semana(id){
+  if (!semanas[id]) semanas[id] = await fetch('dados/' + id + '.json', {cache:'no-store'}).then(r => r.json());
+  return semanas[id];
+}
+function daMarca(){ return indice.filter(s => s.marca === marca); }
+function escolherPadrao(){
+  const lista = daMarca();
+  const atual = lista.find(s => s.inicio <= hojeIso && s.fim >= hojeIso);
+  const futura = lista.find(s => s.inicio > hojeIso);
+  const s = params.get('semana') && lista.find(x => x.id === params.get('semana')) || atual || futura || lista[lista.length-1];
+  semanaSel = s ? s.id : null; diaSel = null;
+}
+function renderFiltros(){
+  const ms = [...new Set(indice.map(s => s.marca))];
+  $('marcas').innerHTML = ms.length > 1 ? ms.map(k => `<button class="chip" data-m="${k}" aria-pressed="${k===marca}">${NOMES[k]||k}</button>`).join('') : '';
+  $('marcas').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { marca = b.dataset.m; escolherPadrao(); render(); });
+  const lista = daMarca();
+  // agrupa por mês
+  let html = '', mesAt = '';
+  lista.forEach(s => { const d = dataDe(s.inicio); const mes = MESES[d.getMonth()] + ' ' + d.getFullYear();
+    if (mes !== mesAt) { html += `<span class="tag" style="background:none;color:var(--muted)">${mes}</span>`; mesAt = mes; }
+    html += `<button class="chip" data-s="${s.id}" aria-pressed="${s.id===semanaSel}">${br(s.inicio)} a ${br(s.fim)}${s.modo && s.modo !== 'dia' ? ' · ' + (MODOS[s.modo]||s.modo) : ''}</button>`; });
+  $('semanas').innerHTML = html;
+  $('semanas').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { semanaSel = b.dataset.s; diaSel = null; render(); });
+}
+async function render(){
+  renderFiltros();
+  const box = $('conteudo');
+  if (!semanaSel) { box.innerHTML = '<div class="vazio">Nenhuma semana publicada ainda. Gere o prompt no <a href="index.html">gerador</a>, cole no Claude Code e ele publica aqui.</div>'; $('legenda').innerHTML=''; return; }
+  const s = await semana(semanaSel);
+  const dias = s.dias || [];
+  if (!diaSel) diaSel = (dias.find(d => d.data === hojeIso) || dias.find(d => d.data > hojeIso) || dias[0] || {}).data;
+  $('titulo').textContent = s.titulo || `Semana de ${br(s.inicio)} a ${br(s.fim)}`;
+  $('sub').textContent = [NOMES[s.marca] || s.marca, MODOS[s.modo] || '', s.resumo || ''].filter(Boolean).join(' · ');
+  let h = `<div class="semana-card"><h2>A semana</h2><div class="meta">${esc(s.resumo || '')}</div><div class="tags">`;
+  (s.temas || []).forEach(t => h += `<span class="tag">${esc(t)}</span>`);
+  if (s.proporcao) h += `<span class="tag">${esc(s.proporcao)}</span>`;
+  h += `</div>`;
+  if ((s.baixar||[]).length) h += `<div class="meta" style="margin-top:12px"><b>Arquivos da semana</b></div>` + baixar(s.baixar);
+  if ((s.vendas||[]).length) h += `<dl class="campos" style="margin-top:12px">${s.vendas.map(v => `<dt>${esc(v.tipo || 'venda')}</dt><dd><b>${esc(v.nome)}</b>${v.quando ? ' · ' + esc(v.quando) : ''}${v.link ? '<br>' + linkify(v.link) : ''}${v.sinalizar ? '<br><small>' + esc(v.sinalizar) + '</small>' : ''}</dd>`).join('')}</dl>`;
+  h += `<div class="tiras" id="tiras">${dias.map(d => { const dt = dataDe(d.data); const tot = (d.stories||[]).length; const ok = (d.stories||[]).filter((_,i) => feito(s.id+'|'+d.data+'|'+i)).length;
+    return `<button class="tira ${d.data===hojeIso?'hoje':''}" data-d="${d.data}" aria-pressed="${d.data===diaSel}">${SEMC[dt.getDay()]}<small>${d.data===hojeIso ? 'hoje' : br(d.data)}</small><span class="feito">${ok}/${tot}</span></button>`; }).join('')}</div></div>`;
+  const d = dias.find(x => x.data === diaSel);
+  if (d) {
+    const dt = dataDe(d.data);
+    h += `<div class="dia"><div class="dia-topo"><div><h3>${SEM[dt.getDay()]}, ${br(d.data)}${d.data_especial ? ' · ' + esc(d.data_especial) : ''}</h3><p class="foco">${esc(d.foco || '')}</p></div></div><div class="blocos">`;
+    h += `<div class="bloco"><b>Gravar antes</b>${(d.gravar_antes||[]).length ? '<ul>' + d.gravar_antes.map(g => `<li>${esc(g)}</li>`).join('') + '</ul>' : '—'}</div>`;
+    h += `<div class="bloco"><b>Look do dia</b>${esc(d.look || '—')}</div>`;
+    h += `<div class="bloco"><b>Onde e como</b>${esc(d.onde_gravar || '—')}</div></div><div class="stories">`;
+    (d.stories || []).forEach((st, i) => {
+      const k = s.id+'|'+d.data+'|'+i; const cor = CORES[(st.tipo||'').toLowerCase()] || '--muted';
+      const campos = [['Tela', st.tela], ['Como gravar', st.gravar], ['Fala', st.fala], ['Interação', st.interacao], ['Som', st.som], ['Link', st.link], ['Por quê', st.porque]].filter(([,v]) => v);
+      h += `<div class="story ${feito(k)?'ok':''}" style="--cor:var(${cor})"><div class="s-topo"><span class="hora">${esc(st.hora || '')}</span><span class="tipo">${esc(st.tipo || '')}</span><span class="passo">${esc([st.momento, st.passo].filter(Boolean).join(' · '))}</span>
+        <label class="marcar"><input type="checkbox" data-k="${esc(k)}" ${feito(k)?'checked':''}> postado</label></div>
+        ${st.texto ? `<div class="texto">${esc(st.texto)}</div>` : ''}
+        <dl class="campos">${campos.map(([n,v]) => `<dt>${n}</dt><dd>${n==='Link' ? linkify(v) : esc(v)}</dd>`).join('')}</dl>${baixar(st.baixar)}</div>`;
+    });
+    h += `</div></div>`;
+  }
+  box.innerHTML = h;
+  box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { diaSel = b.dataset.d; render(); });
+  box.querySelectorAll('[data-k]').forEach(c => c.onchange = () => { marcarFeito(c.dataset.k, c.checked); c.closest('.story').classList.toggle('ok', c.checked); render(); });
+  $('legenda').innerHTML = Object.entries(CORES).map(([n,v]) => `<span><i style="background:var(${v})"></i>${n}</span>`).join('');
+}
+$('irHoje').onclick = () => { escolherPadrao(); render(); };
+const raiz = document.documentElement;
+
+$('tema').onclick = () => { const escuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; raiz.dataset.theme = escuro ? 'light' : 'dark'; try { localStorage.setItem('nc-tema', raiz.dataset.theme); } catch(e) {} };
+carregar();
+</script>
+</body>
+</html>
