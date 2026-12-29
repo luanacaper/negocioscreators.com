@@ -1,0 +1,76 @@
+{
+  "nc": {
+    "nome": "Negócios Creators",
+    "css": "temas/nc.css",
+    "handle": "@negocioscreators",
+    "google": [],
+    "fontes": ["Bricolage", "Caveat"],
+    "cores": [["terracota", "#C8603A"], ["creme", "#F3EBDF"], ["chocolate", "#5A3A2E"], ["salvia", "#9CAF88"], ["mostarda", "#C99A2E"], ["mostarda-clara", "#F3D27A"], ["branco", "#FFFFFF"]],
+    "combos": {
+      "noticia": { "nome": "Notícia", "bg": "terracota", "txt": "creme", "dest": "mostarda-clara", "apoio": "chocolate" },
+      "marca": { "nome": "Case de marca", "bg": "chocolate", "txt": "creme", "dest": "mostarda", "apoio": "terracota" },
+      "criador": { "nome": "Case de criador", "bg": "salvia", "txt": "chocolate", "dest": "creme", "apoio": "creme" },
+      "oportunidade": { "nome": "Oportunidade", "bg": "mostarda", "txt": "chocolate", "dest": "creme", "apoio": "creme" },
+      "dica": { "nome": "Dica", "bg": "creme", "txt": "chocolate", "dest": "terracota", "apoio": "terracota" }
+    },
+    "sobreFoto": { "bg": "chocolate", "txt": "creme", "dest": "mostarda-clara" },
+    "logo": "marca/logo-{bg}-transparente.svg",
+    "logoFoto": "marca/logo-sobre-imagem-creme.svg",
+    "logos": true,
+    "marcador": "play",
+    "regras": true,
+    "desenho": "terracota"
+  },
+  "aime": {
+    "nome": "Pousada Aimê",
+    "css": "temas/aime.css",
+    "handle": "@pousadaaimemaresias",
+    "google": [["Poppins", "Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700"]],
+    "fontes": ["Poppins"],
+    "cores": [["verde", "#48B29A"], ["escuro", "#0B1612"], ["creme", "#EDE7D9"], ["branco", "#FFFFFF"]],
+    "combos": {
+      "escuro": { "nome": "Escuro", "bg": "escuro", "txt": "branco", "dest": "verde", "apoio": "creme" },
+      "verde": { "nome": "Verde", "bg": "verde", "txt": "escuro", "dest": "branco", "apoio": "creme" },
+      "creme": { "nome": "Creme", "bg": "creme", "txt": "escuro", "dest": "verde", "apoio": "verde" }
+    },
+    "sobreFoto": { "bg": "escuro", "txt": "branco", "dest": "verde" },
+    "marcador": "seta",
+    "regras": false,
+    "desenho": "verde"
+  },
+  "looks": {
+    "nome": "Looks · @luhcaper",
+    "css": "temas/looks.css",
+    "handle": "@luhcaper",
+    "google": [["Playfair Display", "Playfair+Display:ital,wght@0,400..900;1,400..900"]],
+    "fontes": ["Playfair Display"],
+    "cores": [["rosa", "#F57FAE"], ["rosa-claro", "#F9B8D0"], ["branco", "#FFFFFF"], ["vinho", "#280C19"]],
+    "combos": {
+      "branco": { "nome": "Branco", "bg": "branco", "txt": "vinho", "dest": "rosa", "apoio": "rosa-claro" },
+      "rosa": { "nome": "Rosa", "bg": "rosa", "txt": "branco", "dest": "vinho", "apoio": "rosa-claro" },
+      "vinho": { "nome": "Vinho", "bg": "vinho", "txt": "branco", "dest": "rosa", "apoio": "rosa" }
+    },
+    "sobreFoto": { "bg": "vinho", "txt": "branco", "dest": "rosa" },
+    "marcador": "seta",
+    "regras": false,
+    "desenho": "rosa"
+  },
+  "livre": {
+    "nome": "Livre (outra marca)",
+    "css": "temas/livre.css",
+    "handle": "@perfil",
+    "google": [["Inter", "Inter:wght@300..900"]],
+    "fontes": ["Inter"],
+    "cores": [["tinta", "#1F1F1F"], ["papel", "#FFFFFF"], ["cinza", "#EDEDED"], ["destaque", "#E5486F"]],
+    "combos": {
+      "claro": { "nome": "Claro", "bg": "papel", "txt": "tinta", "dest": "destaque", "apoio": "cinza" },
+      "escuro": { "nome": "Escuro", "bg": "tinta", "txt": "papel", "dest": "destaque", "apoio": "cinza" },
+      "cinza": { "nome": "Cinza", "bg": "cinza", "txt": "tinta", "dest": "destaque", "apoio": "papel" },
+      "destaque": { "nome": "Destaque", "bg": "destaque", "txt": "papel", "dest": "tinta", "apoio": "papel" }
+    },
+    "sobreFoto": { "bg": "tinta", "txt": "papel", "dest": "destaque" },
+    "marcador": "seta",
+    "regras": false,
+    "desenho": "destaque"
+  }
+}

@@ -1,0 +1,104 @@
+{
+ "chave": "2026-11",
+ "mesNome": "novembro",
+ "ano": 2026,
+ "kpi": {
+  "investido": 3022.84,
+  "leads": 220,
+  "cpl": 13.740181818181819,
+  "impressoes": 137890,
+  "alcance": 74840,
+  "cliquesLink": 1585,
+  "lpv": 1314,
+  "moskitLeads": 266,
+  "contratos": 2,
+  "positivos": 4,
+  "valorPositivos": 46410.11,
+  "valorContratos": 2390.03,
+  "perdidos": 230,
+  "emAtendimento": 30,
+  "custoContrato": 1511.42,
+  "custoPositivo": 755.71,
+  "conv": 0.7518796992481203,
+  "convPositivo": 1.5037593984962405
+ },
+ "motivos": [
+  {
+   "cat": "parou-responder",
+   "rotulo": "Parou de responder no atendimento",
+   "n": 61,
+   "pct": 26.521739130434785,
+   "fora": false
+  },
+  {
+   "cat": "sem-retorno",
+   "rotulo": "Sem retorno do cliente",
+   "n": 52,
+   "pct": 22.608695652173914,
+   "fora": false
+  },
+  {
+   "cat": "sem-restituicao",
+   "rotulo": "Não possui restituição a receber",
+   "n": 43,
+   "pct": 18.695652173913043,
+   "fora": true
+  },
+  {
+   "cat": "sem-interesse",
+   "rotulo": "Não tem interesse",
+   "n": 29,
+   "pct": 12.608695652173912,
+   "fora": false
+  },
+  {
+   "cat": "duplicada",
+   "rotulo": "Oportunidade duplicada",
+   "n": 23,
+   "pct": 10,
+   "fora": true
+  },
+  {
+   "cat": "valor-minimo",
+   "rotulo": "Valor mínimo não atingido",
+   "n": 19,
+   "pct": 8.26086956521739,
+   "fora": false
+  },
+  {
+   "cat": "incompativel",
+   "rotulo": "Incompatível",
+   "n": 3,
+   "pct": 1.3043478260869565,
+   "fora": false
+  }
+ ],
+ "pagina": true,
+ "publicado": "2026-12-02T14:42:09.614Z",
+ "textoPadrao": false,
+ "avisoNarrativa": null,
+ "divergencias": [],
+ "ajustes": {
+  "retorno": "Muitos contratos de valor pequeno estão vindo de técnicos em enfermagem. A ideia é atingir médicos e enfermeiros, que têm contratos maiores.",
+  "titulo": "Próximos passos (já executados, aguardando retorno para avaliar)",
+  "pontos": [
+   {
+    "titulo": "Campanha nova, só para médicos e enfermeiros",
+    "texto": "Começamos do zero uma campanha só para médicos e enfermeiros, para rodar a partir de 02/12. O objetivo são contratos de valor maior."
+   },
+   {
+    "titulo": "Página direto para o WhatsApp",
+    "texto": "A página de captura passou a levar o lead direto para o WhatsApp, sem página de obrigado."
+   },
+   {
+    "titulo": "Campanha com leads desqualificados desativada",
+    "texto": "Desativamos a campanha que, pelo que a Tatiana mostrou, entregava leads que não são enfermeiros nem técnicos."
+   }
+  ],
+  "proximos": [
+   "Campanha nova do zero, só para médicos e enfermeiros, a partir de 02/12",
+   "Página passou a levar direto para o WhatsApp, sem página de obrigado",
+   "Desativada a campanha com leads que não são enfermeiros nem técnicos"
+  ]
+ }
+}

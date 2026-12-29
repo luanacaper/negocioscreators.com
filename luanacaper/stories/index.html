@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stories da semana · gerador de prompt</title>
+<link rel="icon" href="https://negocioscreators.com/marca/nc-icone-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#5A3A2E; --muted:#8A6E60; --line:#ECE4D8;
+  --mint:#C8603A; --mint-soft:#FBEFD2; --orange:#B8861B; --chip:#F6F1EA; --salvia:#6F8A5C;
+  --amarelo:#C99A2E; --verde:#6F8A5C;
+  --warn:#C2410C; --sombra:0 1px 2px rgba(0,0,0,.03),0 6px 18px rgba(90,58,46,.06);
+  --display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);font-size:15px;line-height:1.5}
+a{color:var(--mint)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.logo span{font-weight:700;font-size:13px;color:var(--muted);border-left:1px solid var(--line);padding-left:10px}
+.topo{display:flex;gap:8px;align-items:center}
+.tema,.pill{background:var(--chip);border:0;color:var(--ink);border-radius:999px;padding:6px 12px;font:600 12px var(--display);cursor:pointer;text-decoration:none}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h1 mark{background:linear-gradient(transparent 55%,var(--mint-soft) 55%);color:inherit;padding:0 4px}
+.lead{color:var(--muted);max-width:700px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sombra);margin-bottom:18px}
+.card h2{font-size:17px;margin:0 0 6px;display:flex;gap:8px;align-items:baseline;font-weight:800}
+.card h2 i{font-style:normal;color:var(--mint);font-size:13px}
+.card > p.dica{margin:0 0 8px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 4px}
+small,.dica{color:var(--muted);font-size:12px;font-weight:500}
+input[type=text],input[type=date],input[type=url],textarea,select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 11px;font:500 14px var(--display)}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--mint);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--display);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{color:inherit;opacity:.7}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.linha3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+@media (max-width:560px){.linha,.linha3{grid-template-columns:1fr}}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media (max-width:560px){.modo{grid-template-columns:1fr}}
+.opcao{display:flex;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 13px;cursor:pointer;font:500 13px var(--display)}
+.opcao[aria-checked=true]{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}
+.opcao .bola{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);margin-top:3px}
+.opcao[aria-checked=true] .bola{border:4px solid var(--mint)}
+.opcao b{display:block;font-size:14px;margin-bottom:2px}
+.dias{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.dia{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--bg)}
+.dia .nome{font-weight:800;font-size:13px;line-height:1.2}
+.dia .nome small{display:block;font-weight:600}
+.dia .nome .data-esp{display:inline-block;margin-top:4px;font-size:10px;font-weight:800;color:var(--mint);background:var(--mint-soft);border-radius:6px;padding:1px 6px}
+.dia input{background:var(--surface)}
+.dia .grav{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dia .grav .chip{padding:3px 9px;font-size:12px}
+.vendas{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.venda{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--bg);position:relative}
+.venda input,.venda select{background:var(--surface)}
+.venda .x{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+.btn{border:0;border-radius:999px;padding:10px 18px;font:800 14px var(--display);cursor:pointer;background:var(--mint);color:#241913}
+.btn.sec{background:var(--chip);color:var(--ink)}
+.btn.peq{padding:7px 13px;font-size:13px}
+.saida{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;max-height:70vh;overflow:auto;line-height:1.45}
+.fixo{position:sticky;top:12px}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.cont{font-size:12px;color:var(--muted);font-weight:700}
+ul.check{list-style:none;padding:0;margin:10px 0 0;font-size:13px}
+ul.check li{padding:3px 0 3px 24px;position:relative}
+ul.check li::before{content:"✓";position:absolute;left:4px;color:var(--mint);font-weight:800}
+ul.check li.nao::before{content:"!";color:var(--warn)}
+.so-lanc{display:none}
+body.campanha .so-lanc{display:block}
+body.campanha .so-dia{display:none}
+.selo{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--mint);color:#241913;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.reco{border:1px dashed var(--mint);border-radius:14px;padding:12px 14px;margin:10px 0 4px;font-size:13px;background:var(--mint-soft)}
+.reco b{font-size:14px}
+.reco ul{margin:6px 0 0;padding-left:18px}
+.reco .usar{margin-top:8px}
+.venda .emp{margin-top:8px}
+.aviso{background:var(--mint-soft);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
+.flutua{position:fixed;right:18px;bottom:18px;z-index:8;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:14px 22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:13px;z-index:9}
+footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
+
+h1{color:var(--mint)}
+h1 mark{background:none!important;color:var(--amarelo)!important;padding:0!important}
+.card:nth-of-type(3n+1) h2,.semana-card h2{color:var(--mint)}
+.card:nth-of-type(3n+2) h2{color:var(--verde)}
+.card:nth-of-type(3n) h2{color:var(--amarelo)}
+.card h2 i{color:inherit;opacity:.7}
+.dia h3{color:var(--verde)}
+#tema{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="calendario.html" aria-label="Calendário de stories">
+      <img src="https://negocioscreators.com/marca/nc-simbolo-creme.svg" alt="nc" style="height:28px;width:auto;display:block">
+      <span>Stories da semana</span>
+    </a>
+    <div class="topo">
+      <a class="pill" href="calendario.html">Abrir o calendário →</a>
+      <button class="tema" id="tema" type="button">tema</button>
+    </div>
+  </header>
+
+  <h1>Primeiro conexão.<br><mark>Depois o link.</mark></h1>
+  <p class="lead">Preencha a sua semana e copie o prompt. No Claude Code, ele usa a skill da Carol (Método S.A.C.) e a skill de voz da marca, monta todos os stories com o que gravar, como gravar e que roupa usar, e no fim coloca tudo no calendário para você seguir dia a dia.</p>
+
+  <div class="grid">
+    <div>
+      <section class="card">
+        <h2><i>1.</i> Marca e período</h2>
+        <label>De qual perfil são os stories?</label>
+        <div class="chips" id="marcas"></div>
+        <div class="linha">
+          <div><label for="inicio">Começa em</label><input id="inicio" type="date"></div>
+          <div><label for="periodo">Período</label>
+            <select id="periodo">
+              <option value="7">1 semana</option>
+              <option value="14">2 semanas</option>
+              <option value="mes">até o fim do mês</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><i>2.</i> Modo da semana</h2>
+        <p class="dica">A página indica o melhor modo pelo que você colocou no passo 4 (tipo, preço e se quer dar um empurrão de venda). Você pode trocar.</p>
+        <div id="reco" class="reco"></div>
+        <div class="modo" role="radiogroup" id="modos">
+          <button type="button" class="opcao" role="radio" data-modo="dia"><span class="bola"></span><span><b>Dia a dia <i class="r"></i></b>Não linear + dica de amiga. Conexão primeiro, venda leve dentro da rotina. É o modo da maioria das semanas.</span></button>
+          <button type="button" class="opcao" role="radio" data-modo="curta"><span class="bola"></span><span><b>Campanha curta <i class="r"></i></b>Low ticket da Carol (3-3-1): 3 dias usando sem falar do produto, 2 ou 3 dias explicando, 1 dia de oferta. Até 7 dias de link.</span></button>
+          <button type="button" class="opcao" role="radio" data-modo="mini"><span class="bola"></span><span><b>Mini lançamento <i class="r"></i></b>10 dias para abrir vagas de um serviço seu, com escassez real. Regra da Carol para quem vende serviço.</span></button>
+          <button type="button" class="opcao" role="radio" data-modo="lancamento"><span class="bola"></span><span><b>Lançamento completo <i class="r"></i></b>Método linear inteiro: antecipação de pelo menos 4 semanas, oferta e carrinho fechando. Só quando você decidir lançar.</span></button>
+        </div>
+        <div class="so-lanc">
+          <div class="aviso" id="avisoModo"></div>
+          <label for="lancProduto">O que vai ser ofertado</label>
+          <input id="lancProduto" type="text" placeholder="ex.: curso de Claude da Lara (link de afiliada)">
+          <div class="linha3">
+            <div><label for="lancAbre">Carrinho abre</label><input id="lancAbre" type="date"></div>
+            <div><label for="lancFecha">Carrinho fecha</label><input id="lancFecha" type="date"></div>
+            <div><label for="lancAntecip">Dias de antecipação</label><input id="lancAntecip" type="text" placeholder="ex.: 10"></div>
+          </div>
+          <label for="lancDor">Dor e desejo do público que o produto resolve</label>
+          <input id="lancDor" type="text" placeholder="ex.: perde horas editando e não consegue entregar mais vídeos">
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><i>3.</i> Agenda e gravação</h2>
+        <p class="dica">Escreva os compromissos de cada dia. Eles viram gancho e cenário dos stories, mas não aparecem no calendário público. Marque onde dá pra gravar.</p>
+        <div class="dias" id="dias"></div>
+      </section>
+
+      <section class="card">
+        <h2><i>4.</i> O que vender ou indicar</h2>
+        <p class="dica so-dia">Entra como dica de amiga: o produto aparece usado numa cena real e o link vem no story seguinte. Nunca com cara de lançamento.</p>
+        <div class="vendas" id="vendas"></div>
+        <div class="barra"><button class="btn sec peq" id="addVenda" type="button">+ produto</button><span class="dica">Afiliação sempre sinalizada no story.</span></div>
+      </section>
+
+      <section class="card">
+        <h2><i>5.</i> Temas do mês e conexão</h2>
+        <label for="ideias">O que você já pensou pra semana <span class="dica">livre: ideias, stories que quer fazer, ordem, frases, qualquer coisa</span></label>
+        <textarea id="ideias" rows="4" placeholder="ex.: quero mostrar a montagem da árvore na quinta; quero falar que parei de editar à noite; story do Cauê no banho com a música do Natal"></textarea>
+        <label>Datas que caem no período <span class="dica">clique para incluir</span></label>
+        <div class="chips" id="datas"></div>
+        <label for="temas">Temas do mês <span class="dica">ex.: Natal, férias, volta às aulas</span></label>
+        <input id="temas" type="text" placeholder="ex.: Natal na decoração da casa, fim de ano, metas de 2027">
+        <label for="conexao">O que está acontecendo na sua vida que dá pra contar? <span class="dica">conquistas, aprendizados, algo que já superou</span></label>
+        <textarea id="conexao" placeholder="ex.: montei a árvore com o Cauê; bati meta de entregas; aprendi uma coisa nova no Claude"></textarea>
+        <label for="ganchos">Ganchos guardados <span class="dica">perguntas e prints do direct, caixinhas, situações</span></label>
+        <textarea id="ganchos" placeholder="ex.: me perguntaram como eu edito tão rápido; pediram o link da luminária"></textarea>
+        <label for="personagens">Quem pode aparecer <span class="dica">personagens dos seus stories</span></label>
+        <input id="personagens" type="text">
+        <label>Quadros fixos de todo dia</label>
+        <div class="chips" id="quadros"></div>
+        <label>Como você está essa semana?</label>
+        <div class="chips" id="energias"></div>
+      </section>
+    </div>
+
+    <div class="fixo">
+      <section class="card">
+        <h2><i>6.</i> O prompt</h2>
+        <p class="dica">Cole no Claude Code aberto na pasta do vault (vibehub-os).</p>
+        <div class="barra" style="margin:0 0 10px">
+          <span class="cont" id="cont"></span>
+          <span style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sec peq" id="limpar" type="button">Limpar semana</button>
+            <button class="btn sec peq" id="baixar" type="button">Baixar .md</button>
+            <button class="btn" id="copiar" type="button">Copiar prompt</button>
+          </span>
+        </div>
+        <div class="saida" id="saida"></div>
+        <ul class="check" id="check"></ul>
+      </section>
+    </div>
+  </div>
+  <footer>Método S.A.C. (Carol Castro) + benchmark das criadoras + a sua voz. Os dados ficam só neste navegador.</footer>
+</div>
+<button class="btn flutua" id="copiar2" type="button">Copiar prompt</button>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const CHAVE = 'stories-semana-v1';
+
+const MARCAS = {
+  luhcaper: {
+    nome: '@luhcaper', skill: '/luhcaper',
+    arquivos: [
+      '.claude/skills/luhcaper/SKILL.md (voz, público e posicionamento)',
+      'Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/Estratégia de Conteúdo.md',
+      'Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/Stories.md',
+      'Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/1-Ideias/Benchmark/ANALISE - Padrões de stories das criadoras.md'
+    ],
+    semArrumese: true,
+    personagens: 'Cauê (meu filho, aparece bastante mas nunca é o centro da narrativa), meu marido',
+    regras: [
+      'Eu falo todo dia e prefiro: pelo menos o bom dia e o fechamento das narrativas falados olhando pra câmera; sexta quase toda falada.',
+      'Venda leve todo dia, menos segunda: 1 "Achado do dia da Luh" que nasce da cena do dia (o que eu uso no meu setup e na minha casa de criadora: assim a venda também é autoridade). Na segunda o produto aparece na cena sem link, pra gerar pedido.',
+      'Grupo sempre pelo nome: Economiza.ai, dito do mesmo jeito. Bloco curto do grupo à noite umas 2 vezes na semana (quem economizou, quanto, "é spam?", link).',
+      'Prova de autoridade que eu tenho: prints autorizados de vendas de valor alto de um cliente que uniu estratégia com criadores + tráfego pago. Pode mostrar, sem identificar o cliente (nome, logo, produto e @ borrados).',
+      'Maternidade não é nicho: o Cauê e a introdução alimentar podem aparecer, mas pergunta, enquete e caixinha falam com qualquer pessoa ("Quem já passou por isso...", nunca "Mãe que...").',
+      'No máximo 2 links por dia, contando achados e Economiza.ai. Se o dia tiver mais coisa pra vender, o extra vai sem link no story ("esse eu mandei só no Economiza.ai") ou pelo direct.',
+      'Sticker de horário (relógio) só em alguns stories, não em todos. Feed ainda não definido: não planeje "acabei de postar".',
+      'Ideias do que vender no dia a dia (só o que eu uso de verdade, preço e link reais): bebê e introdução alimentar (pratinho com ventosa, colher e babador de silicone, assento de elevação, mordedor, copo de transição); setup de criadora (tripé, luz, microfone de lapela, suporte de celular); home office (luminária, organizador de mesa, caneca térmica, planner do ano novo); casa e Natal (enfeites, pisca-pisca, aromatizador, manta, organizadores); cuidado rápido (cabelo e pele do dia a dia).'
+    ],
+    quadros: ['Bom dia real', 'Rotina de trabalho em casa', 'Dica do dia', 'Achado do dia da Luh', 'Boa noite / conversa']
+  },
+  aime: {
+    nome: 'Pousada Aimê', skill: '/aime-conteudo',
+    arquivos: ['Vozes/aime/voz-de-aime.md', 'Setores/Comercial/Clientes/Pousada Aimê/ (pasta do cliente)'],
+    personagens: 'hóspedes (com autorização), a equipe',
+    quadros: ['Bom dia na pousada', 'Bastidor da pousada', 'Dica da região', 'Hóspede do dia', 'Pôr do sol']
+  },
+  'negocios-creators': {
+    nome: '@negocioscreators', skill: '/negocios-creators',
+    arquivos: ['.claude/skills/negocios-creators/SKILL.md'],
+    personagens: 'criadores da casa, marcas parceiras (com autorização)',
+    quadros: ['Notícia do dia', 'Bastidor da agência', 'Criador da semana', 'Oportunidade aberta']
+  }
+};
+const TIPOS = ['achadinho (afiliação)', 'grupo Compras Inteligentes', 'infoproduto (afiliação)', 'serviço meu', 'publi / parceria', 'produto meu'];
+const ENERGIAS = ['Animada pra aparecer', 'Pouco tempo pra gravar', 'Sem vontade de aparecer'];
+const GRAV = ['em casa', 'na rua', 'pouco tempo', 'não vou gravar'];
+const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const SEMANA_LONGA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+
+function proximaSegunda(){ const d = new Date(); d.setHours(12,0,0,0); const k = (8 - d.getDay()) % 7; d.setDate(d.getDate() + (k === 0 ? 0 : k)); return iso(d); }
+function iso(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function br(s){ if(!s) return ''; const [a,m,d] = s.split('-'); return d + '/' + m; }
+function dataDe(s){ const [a,m,d] = s.split('-').map(Number); return new Date(a, m-1, d, 12); }
+
+const PADRAO = { marca:'luhcaper', inicio: proximaSegunda(), periodo:'7', modo:'dia', dias:{}, vendas:[{nome:'',tipo:TIPOS[0],link:'',porque:''}],
+  datasSel:[], ideias:'', temas:'', conexao:'', ganchos:'', personagens:'', quadros:null, energia:ENERGIAS[0],
+  lancProduto:'', lancAbre:'', lancFecha:'', lancAntecip:'', lancDor:'' };
+let estado = JSON.parse(JSON.stringify(PADRAO));
+function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(estado)); }catch(e){} }
+function carregar(){ try{ const s = JSON.parse(localStorage.getItem(CHAVE)||'null'); if(s) estado = { ...estado, ...s }; }catch(e){} }
+
+function listaDias(){
+  const ini = dataDe(estado.inicio || proximaSegunda());
+  let n = 7;
+  if (estado.periodo === '14') n = 14;
+  if (estado.periodo === 'mes') { const fim = new Date(ini.getFullYear(), ini.getMonth()+1, 0, 12); n = Math.round((fim - ini)/864e5) + 1; if (n < 7) n = 7; }
+  const out = [];
+  for (let i = 0; i < n; i++) { const d = new Date(ini); d.setDate(ini.getDate()+i); out.push(d); }
+  return out;
+}
+
+// datas comemorativas e de compras (as que mudam de ano são calculadas)
+function nDomingo(ano, mes, n){ const d = new Date(ano, mes, 1, 12); let c = 0; while(true){ if(d.getDay()===0){ c++; if(c===n) return iso(d);} d.setDate(d.getDate()+1);} }
+function blackFriday(ano){ const d = new Date(ano, 10, 1, 12); let q = 0; while(true){ if(d.getDay()===4){ q++; if(q===4){ d.setDate(d.getDate()+1); return iso(d);} } d.setDate(d.getDate()+1);} }
+function pascoa(ano){ const a=ano%19,b=Math.floor(ano/100),c=ano%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mes=Math.floor((h+l-7*m+114)/31),dia=((h+l-7*m+114)%31)+1; return iso(new Date(ano,mes-1,dia,12)); }
+function datasDoAno(ano){
+  const f = (m,d) => ano + '-' + String(m).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+  return [
+    [f(1,1),'Ano Novo'],[f(1,15),'Shopee 1.15'],[f(2,2),'Shopee 2.2'],[f(3,3),'Shopee 3.3'],[f(3,8),'Dia da Mulher'],[f(3,15),'Dia do Consumidor'],
+    [pascoa(ano),'Páscoa'],[f(4,4),'Shopee 4.4'],[f(5,5),'Shopee 5.5'],[nDomingo(ano,4,2),'Dia das Mães'],[f(6,6),'Shopee 6.6'],[f(6,12),'Dia dos Namorados'],
+    [f(6,24),'São João'],[f(7,7),'Shopee 7.7'],[f(7,20),'Dia do Amigo'],[f(8,8),'Shopee 8.8'],[nDomingo(ano,7,2),'Dia dos Pais'],[f(9,9),'Shopee 9.9'],
+    [f(9,15),'Dia do Cliente'],[f(10,10),'Shopee 10.10'],[f(10,12),'Dia das Crianças'],[f(10,31),'Halloween'],[f(11,11),'Shopee 11.11'],
+    [blackFriday(ano),'Black Friday'],[f(12,12),'Shopee 12.12'],[f(12,24),'Véspera de Natal'],[f(12,25),'Natal'],[f(12,31),'Réveillon']
+  ];
+}
+function datasNoPeriodo(){
+  const dias = listaDias(); if(!dias.length) return [];
+  const ini = iso(dias[0]), fim = iso(dias[dias.length-1]);
+  const anos = new Set(dias.map(d => d.getFullYear()));
+  const todas = [...anos].flatMap(datasDoAno);
+  // também as do resto do mês, pra não perder o timing
+  const fimMes = iso(new Date(dias[0].getFullYear(), dias[0].getMonth()+1, 0, 12));
+  const ate = fim > fimMes ? fim : fimMes;
+  return todas.filter(([d]) => d >= ini && d <= ate).sort();
+}
+
+function renderMarcas(){
+  const box = $('marcas'); box.innerHTML = '';
+  Object.entries(MARCAS).forEach(([k,m]) => {
+    const b = document.createElement('button'); b.type='button'; b.className='chip'; b.textContent = m.nome;
+    b.setAttribute('aria-pressed', estado.marca === k);
+    b.onclick = () => { estado.marca = k; estado.quadros = null; estado.personagens = ''; mudou(); };
+    box.appendChild(b);
+  });
+}
+const MODOS = {
+  dia: { nome:'Dia a dia (não linear + dica de amiga)', peso:0 },
+  curta: { nome:'Campanha curta de low ticket (3-3-1)', peso:1 },
+  mini: { nome:'Mini lançamento de 10 dias', peso:2 },
+  lancamento: { nome:'Lançamento completo (método linear)', peso:3 }
+};
+function preco(v){ const n = parseFloat(String(v.preco||'').replace(/[^0-9,\.]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.')); return isNaN(n) ? null : n; }
+// O modo recomendado para cada produto, com o motivo segundo a Carol
+function modoDoProduto(v){
+  const t = v.tipo, p = preco(v), emp = !!v.empurrao;
+  if (t.startsWith('achadinho') || t.startsWith('grupo')) return ['dia', 'achadinho e grupo vendem como dica de amiga: cena de uso real, link no story seguinte (benchmark das criadoras e a "venda desapegada" de domingo da Carol)'];
+  if (t.startsWith('publi')) return ['dia', 'publi entra em arco de 2 ou 3 dias dentro da rotina (chegou, testei, link com cupom), sem campanha'];
+  if (t.startsWith('serviço')) return emp ? ['mini', 'serviço: a Carol manda abrir vagas em janelas de 10 dias, mesmo com agenda sempre aberta, para gerar desejo e escassez'] : ['dia', 'serviço sem empurrão: bastidor e prova social semanal no dia a dia mantêm o desejo até a próxima janela de 10 dias'];
+  // infoproduto (afiliação) ou produto meu
+  if (!emp) return ['dia', 'sem empurrão: o produto aparece aplicado na rotina, como dica de amiga, sem pitch'];
+  if (p !== null && p <= 200) return ['curta', `low ticket (R$ ${p}): a Carol faz 3-3-1, no máximo 15 dias de ênfase e no máximo de 3 em 3 meses, para não atrapalhar o que é mais caro`];
+  if (p === null) return ['lancamento', 'sem preço informado: se for acima de uns R$ 200, é lançamento completo (preencha o preço para eu confirmar)'];
+  return ['lancamento', `ticket maior (R$ ${p}): a Carol pede antecipação (PPL) de pelo menos 4 semanas antes de abrir o carrinho; sem antecipação, "vai flopar"`];
+}
+function recomendar(){
+  const vs = estado.vendas.filter(v => v.nome.trim());
+  if (!vs.length) return { modo:'dia', itens:[], principal:null };
+  const itens = vs.map(v => ({ v, r: modoDoProduto(v) }));
+  const top = itens.reduce((a,b) => MODOS[b.r[0]].peso > MODOS[a.r[0]].peso ? b : a);
+  return { modo: top.r[0], itens, principal: top.v };
+}
+function renderModos(){
+  const rec = recomendar();
+  if (!estado.modoManual) estado.modo = rec.modo;
+  document.querySelectorAll('#modos .opcao').forEach(b => {
+    b.setAttribute('aria-checked', b.dataset.modo === estado.modo);
+    b.querySelector('.r').innerHTML = b.dataset.modo === rec.modo ? '<span class="selo">recomendado</span>' : '';
+    b.onclick = () => { estado.modo = b.dataset.modo; estado.modoManual = b.dataset.modo !== rec.modo; mudou(); };
+  });
+  const box = $('reco');
+  const lin = rec.itens.map(({v, r}) => `<li><b style="font-size:13px">${esc(v.nome)}</b> → ${MODOS[r[0]].nome}: ${r[1]}.</li>`).join('');
+  let txt = `<b>Recomendado: ${MODOS[rec.modo].nome}</b>`;
+  if (!rec.itens.length) txt += '<br>Sem produto no passo 4: a semana fica de conexão, com rotina e dica todo dia.';
+  else txt += `<ul>${lin}</ul>`;
+  if (rec.modo !== 'dia' && rec.itens.length > 1) txt += `<div style="margin-top:6px">Durante a campanha de <b>${esc(rec.principal.nome)}</b>, a Carol pede foco num assunto só: os outros produtos ficam para antes ou depois da janela de oferta.</div>`;
+  if (estado.modo !== rec.modo) txt += `<div class="usar">Você escolheu <b>${MODOS[estado.modo].nome}</b>. <button class="btn sec peq" type="button" id="voltaReco">Usar o recomendado</button></div>`;
+  box.innerHTML = txt;
+  const vr = $('voltaReco'); if (vr) vr.onclick = () => { estado.modoManual = false; mudou(); };
+  document.body.classList.toggle('campanha', estado.modo !== 'dia');
+  const av = { curta:'Campanha curta (low ticket, Carol M06): 3 dias usando o produto na rotina sem falar dele, 2 ou 3 dias explicando o produto, 1 dia forte de oferta com bônus e data de fechamento. Link aberto até 7 dias; nunca mais de 15 dias de ênfase; repetir no máximo de 3 em 3 meses.',
+    mini:'Mini lançamento de 10 dias (Carol M01A02): abrir vagas de algo específico com escassez real, 10 a 20 stories por dia (9h, 12h, 16h, 20h), um assunto só, sem sumir, prova social e "pra quem é / pra quem não é".',
+    lancamento:'Lançamento completo (Carol M01): antecipação de pelo menos 4 semanas para infoproduto, um assunto só, 10 a 20 stories por dia (9h, 12h, 16h, 20h), sem sumir, sem repost nem marcação fora do tema, prova social e "pra quem é / pra quem não é". Se o período escolhido for menor que a antecipação, o prompt planeja só a fase que cabe.' };
+  $('avisoModo').textContent = av[estado.modo] || '';
+  if (rec.principal && !estado.lancProduto && estado.modo !== 'dia') { $('lancProduto').value = rec.principal.nome; }
+}
+function esc(t){ return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function renderDias(){
+  const box = $('dias'); const foco = document.activeElement && document.activeElement.dataset.dia;
+  box.innerHTML = '';
+  const esp = Object.fromEntries(datasNoPeriodo());
+  listaDias().forEach(d => {
+    const k = iso(d); const v = estado.dias[k] || { agenda:'', grav:[] };
+    const el = document.createElement('div'); el.className = 'dia';
+    el.innerHTML = `<div class="nome">${SEMANA[d.getDay()]}<small>${br(k)}</small>${esp[k] ? `<span class="data-esp">${esp[k]}</span>` : ''}</div>
+      <div><input type="text" data-dia="${k}" placeholder="${d.getDay()===0 ? 'ex.: almoço em família, parque' : 'ex.: gravar UGC 10h, reunião 15h, mercado'}">
+      <div class="grav"></div></div>`;
+    const inp = el.querySelector('input'); inp.value = v.agenda;
+    inp.oninput = () => { estado.dias[k] = { ...(estado.dias[k]||{grav:[]}), agenda: inp.value }; salvar(); gerar(); };
+    const g = el.querySelector('.grav');
+    GRAV.forEach(op => {
+      const c = document.createElement('button'); c.type='button'; c.className='chip'; c.textContent = op;
+      c.setAttribute('aria-pressed', (v.grav||[]).includes(op));
+      c.onclick = () => { const atual = (estado.dias[k] && estado.dias[k].grav) || []; const nov = atual.includes(op) ? atual.filter(x=>x!==op) : [...atual, op];
+        estado.dias[k] = { agenda: (estado.dias[k]||{}).agenda || '', grav: nov }; c.setAttribute('aria-pressed', nov.includes(op)); salvar(); gerar(); };
+      g.appendChild(c);
+    });
+    box.appendChild(el);
+  });
+  if (foco) { const i = box.querySelector(`[data-dia="${foco}"]`); if (i) i.focus(); }
+}
+function renderVendas(){
+  const box = $('vendas'); box.innerHTML = '';
+  estado.vendas.forEach((v, i) => {
+    const el = document.createElement('div'); el.className = 'venda';
+    el.innerHTML = `<button class="x" type="button" title="tirar">×</button>
+      <div class="linha"><div><label>Produto ou serviço</label><input type="text" data-c="nome" placeholder="ex.: luminária de mesa"></div>
+      <div><label>Tipo</label><select data-c="tipo">${TIPOS.map(t => `<option>${t}</option>`).join('')}</select></div></div>
+      <div class="linha"><div><label>Link</label><input type="text" data-c="link" placeholder="https://..."></div>
+      <div><label>Por que eu uso</label><input type="text" data-c="porque" placeholder="ex.: uso há 3 meses na minha mesa"></div></div>
+      <div class="linha"><div><label>Preço (R$)</label><input type="text" data-c="preco" placeholder="ex.: 49 ou 497"></div>
+      <div class="emp"><label>Quero dar um empurrão de venda?</label><div class="chips"><button type="button" class="chip" data-emp>Sim, quero vender com ênfase</button></div></div></div>`;
+    const eb = el.querySelector('[data-emp]'); eb.setAttribute('aria-pressed', !!v.empurrao);
+    eb.onclick = () => { estado.vendas[i].empurrao = !estado.vendas[i].empurrao; mudou(); };
+    el.querySelectorAll('[data-c]').forEach(inp => { inp.value = v[inp.dataset.c] || ''; inp.oninput = inp.onchange = () => { estado.vendas[i][inp.dataset.c] = inp.value; salvar(); gerar(); }; });
+    el.querySelector('.x').onclick = () => { estado.vendas.splice(i,1); mudou(); };
+    box.appendChild(el);
+  });
+}
+function renderDatas(){
+  const box = $('datas'); box.innerHTML = '';
+  const ds = datasNoPeriodo();
+  if (!ds.length) { box.innerHTML = '<span class="dica">nenhuma data especial até o fim do mês</span>'; return; }
+  ds.forEach(([d, n]) => {
+    const c = document.createElement('button'); c.type='button'; c.className='chip'; c.innerHTML = `${n} <small>${br(d)}</small>`;
+    const id = d + '|' + n; c.setAttribute('aria-pressed', estado.datasSel.includes(id));
+    c.onclick = () => { estado.datasSel = estado.datasSel.includes(id) ? estado.datasSel.filter(x=>x!==id) : [...estado.datasSel, id]; mudou(); };
+    box.appendChild(c);
+  });
+}
+function renderQuadros(){
+  const m = MARCAS[estado.marca]; if (!estado.quadros) estado.quadros = m.quadros.slice(0, 4);
+  const box = $('quadros'); box.innerHTML = '';
+  m.quadros.forEach(q => { const c = document.createElement('button'); c.type='button'; c.className='chip'; c.textContent = q;
+    c.setAttribute('aria-pressed', estado.quadros.includes(q));
+    c.onclick = () => { estado.quadros = estado.quadros.includes(q) ? estado.quadros.filter(x=>x!==q) : [...estado.quadros, q]; mudou(); };
+    box.appendChild(c); });
+  const e = $('energias'); e.innerHTML = '';
+  ENERGIAS.forEach(q => { const c = document.createElement('button'); c.type='button'; c.className='chip'; c.textContent = q;
+    c.setAttribute('aria-pressed', estado.energia === q); c.onclick = () => { estado.energia = q; mudou(); }; e.appendChild(c); });
+  if (!estado.personagens) estado.personagens = m.personagens;
+}
+function camposSimples(){
+  ['inicio','periodo','ideias','temas','conexao','ganchos','personagens','lancProduto','lancAbre','lancFecha','lancAntecip','lancDor'].forEach(id => {
+    const el = $(id); el.value = estado[id] || '';
+    el.oninput = el.onchange = () => { estado[id] = el.value; salvar(); if (id === 'inicio' || id === 'periodo') { renderDias(); renderDatas(); } gerar(); };
+  });
+}
+
+function gerar(){
+  renderModos();
+  const rec = recomendar();
+  const m = MARCAS[estado.marca];
+  const dias = listaDias();
+  const ini = iso(dias[0]), fim = iso(dias[dias.length-1]);
+  const lanc = estado.modo !== 'dia';
+  const modo = estado.modo;
+  const esp = Object.fromEntries(datasNoPeriodo());
+  const vendas = estado.vendas.filter(v => v.nome.trim());
+  const datas = estado.datasSel.map(x => x.split('|')).filter(([d]) => d >= ini).map(([d,n]) => `${n} (${br(d)})`);
+  const L = [];
+  L.push(`# Stories da semana · ${m.nome} · ${br(ini)} a ${br(fim)}`);
+  L.push('');
+  L.push(`Monte a minha sequência de stories de ${br(ini)} a ${br(fim)} e, no fim, coloque tudo no meu calendário de stories.`);
+  L.push('');
+  L.push('## 1. Antes de escrever');
+  L.push(`- Use a skill **/stories-sac** (Método S.A.C. da Carol Castro). Leia o SKILL.md e as referências que o modo pedir: 01-ciclo-e-calendario, 02-narrativas, 04-ganchos-caixinha-humor, 08-checklist-revisao e 10-webinario-30-dias (calendário de 30 dias da Carol)${lanc ? ', e também 03-oferta-e-objecoes' : ''}${modo === 'curta' ? ' e 06-low-ticket' : ''}.`);
+  L.push(`- Use a skill de voz da marca **${m.skill}**. O público está definido nela; escreva para esse público e na voz dela.`);
+  L.push('- Leia também:');
+  m.arquivos.forEach(a => L.push(`  - ${a}`));
+  if (m.regras) { L.push(`- Regras fixas de ${m.nome} (combinadas comigo, valem toda semana):`); m.regras.forEach(x => L.push(`  - ${x}`)); }
+  L.push('- Não invente número, preço, resultado nem depoimento. Onde faltar dado, escreva [CONFIRMAR].');
+  L.push('');
+  L.push(`## 2. Modo: ${MODOS[modo].nome.toUpperCase()}`);
+  L.push(`- Modo recomendado pela página: ${MODOS[rec.modo].nome}${modo === rec.modo ? ' (é o escolhido).' : `. Eu escolhi outro (${MODOS[modo].nome}): antes de escrever, me diga em 2 linhas se a Carol concordaria e o risco.`}`);
+  rec.itens.forEach(({v, r}) => L.push(`  - ${v.nome}: ${MODOS[r[0]].nome}, porque ${r[1]}.`));
+  L.push('- Confira essa recomendação com a skill /stories-sac (fases do ciclo, durações por tipo de venda e low ticket) e, se o método indicar outro caminho para o que eu quero vender, me avise no resumo antes de escrever os stories.');
+  if (lanc) {
+    L.push(`- O que vai ser ofertado: ${estado.lancProduto || (rec.principal && rec.principal.nome) || '[CONFIRMAR]'}.`);
+    L.push(`- Oferta abre: ${br(estado.lancAbre) || '[CONFIRMAR]'} · fecha: ${br(estado.lancFecha) || '[CONFIRMAR]'} · antecipação: ${estado.lancAntecip ? estado.lancAntecip + ' dias' : 'a recomendada pela Carol para esse modo'}.`);
+    L.push(`- Dor e desejo do público: ${estado.lancDor || '[CONFIRMAR]'}.`);
+    if (modo === 'curta') {
+      L.push('- Siga o low ticket da Carol (referência 06-low-ticket): 3 dias de antecipação desapegada (uso o produto na rotina e nem falo dele), 2 ou 3 dias de antecipação do produto (explico o que vou vender), 1 dia forte de oferta com bônus simples e data de fechamento real. Link aberto no máximo 7 dias; nunca mais de 15 dias de ênfase; grupo ou link direto conforme a referência.');
+      L.push('- Fora da janela da campanha, o resto da semana segue o dia a dia (conexão primeiro). No dia da oferta, nada de outro produto.');
+    } else if (modo === 'mini') {
+      L.push('- Siga o mini lançamento de 10 dias da Carol: abrir vagas de algo específico (pacote, horário, lote) com escassez real, um assunto só, níveis "eu quero" → "eu preciso" → compra, 10 a 20 stories por dia em 9h, 12h, 16h e 20h, sem sumir, prova social, "pra quem é / pra quem não é" e quebra de objeções.');
+    } else {
+      L.push('- Use como cronograma o ciclo de 30 dias do webinário da Carol (10-webinario-30-dias): 16 dias de não linear (autoridade e desejo), 7 de antecipação (conexão e nível de consciência, dias 17 a 23) e 7 de oferta (dias 24 a 30, com avalanche de depoimentos no dia 28 e chamada clara no 30). Antes, faça comigo os exercícios: 5 dores com consequência, 5 desejos com solução, objeções, características, pra quem é e pra quem não é, depoimentos.');
+      L.push('- Siga TODA a estrutura linear da Carol, sem cortar etapa: antecipação (PPL de pelo menos 4 semanas para infoproduto) com um assunto só, dores e desejos (um tema por dia), rituais e bordão, níveis "eu quero" → "eu preciso" → compra, 10 a 20 stories por dia em 9h, 12h, 16h e 20h, sem sumir, banner "pra quem é / pra quem não é", prova social, quebra de objeções e oferta com início e fim. Se o período deste prompt for só uma parte do lançamento, diga em que fase ele está e planeje só ela.');
+    }
+    if (modo !== 'curta') {
+      L.push('- Proibições do período linear: sem repost aleatório, sem marcar parceiro, fornecedor ou marca, sem assunto fora do tema (os outros produtos esperam a janela passar), sem sumir. Siga o cronograma mesmo com pouca visualização.');
+      L.push('- Mantenha pelo menos 1 momento de conexão por dia ligado ao tema (o linear também precisa de conexão).');
+    }
+  } else {
+    L.push('- **Prioridade é construir conexão, como a Carol faz no perfil dela:** 60 a 70% dos stories são de conexão (rotina com recorte que interessa ao público, visão de mundo, crenças, processo criativo, personagens, humor, caixinhas, conquistas e aprendizados já superados). O restante é autoridade (bastidor, resultado, prova social semanal, dica) e venda leve.');
+    L.push('- Pelo menos 3 narrativas de conexão completas na semana (4 passos: clickbait, conflito, virada, fechamento), e toda sequência de conexão termina falando do público ("e com você, já aconteceu?").');
+    L.push('- **Tudo é intencional, mesmo o que parece espontâneo.** Cada story tem um objetivo e uma mensagem que fica "grudada" no seguidor (um valor da marca). Se aparece o cachorro, o filho ou o café, diga qual valor aquilo comunica e por que entra.');
+    L.push('- **Venda como dica de amiga, nunca como lançamento.** Use o padrão das criadoras do benchmark: cena de uso real primeiro, link no story seguinte, com print do direct pedindo quando houver, sticker "NOME DO PRODUTO + motivo/preço real", prova da loja, e mostrar também o que não presta. No máximo 1 ou 2 links por dia, no fim de uma cena. Nada de "garanta já", contagem regressiva ou "últimas vagas".');
+    L.push('- Use o ritmo da semana da Carol: segunda leve e curta (sem venda); quarta pode ter sequência de nível de consciência; sexta mais intimista; sábado descontraído; domingo afetivo, com a "venda desapegada" de um produto barato usado na cena.');
+    L.push('- **Crie o pedido antes do link** (padrão das criadoras do benchmark): o produto aparece na cena sem link, uma enquete do tipo "quer que eu garimpe X pra vocês?", e o print do direct pedindo. Dica de link no fim de cena com sticker "NOME BARATINHO ✨" + preço real + prova da loja (vendidos, nota). Nos dias de achado pode usar "comenta X que eu te mando o link".');
+    L.push('- **Direct sem ser pra comprar:** todo dia pelo menos 1 story que puxa resposta no direct por opinião ou história (uma opinião minha, talvez impopular; "me conta como é aí"; "concorda?"). A Carol diz que resposta no direct aumenta a visualização; não pode ser só pedido de link.');
+    L.push('- Domingo afetivo: a venda desapegada entra sem sticker de link, só "se quiser o link me chama no direct".');
+    L.push('- No não linear pode variar de assunto ao longo dos dias, sem narrativa longa de nível de consciência e sem banner de "pra quem é".');
+    L.push('- Use os dias 01 a 16 do calendário de 30 dias da Carol (10-webinario-30-dias) como banco de temas de conexão: um tema por dia (' + (m.semArrumese ? '' : 'arrume-se comigo, ') + 'comprinhas com propósito, um pensamento que tive hoje, um hábito que mudei, "isso é muito mais do que parece" etc.), adaptado ao meu público, sem repetir os temas usados nas últimas semanas (confira as semanas já publicadas em Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/Stories/semanas/).');
+  }
+  L.push('');
+  L.push('## 3. Todo dia');
+  L.push(`- Quadros fixos (aparecem todos os dias, com o mesmo nome, pra criar hábito): ${(estado.quadros||[]).join(', ') || 'escolha 2 ou 3'}.`);
+  if (modo === 'mini' || modo === 'lancamento') L.push('- Durante a janela de antecipação e oferta, os quadros fixos continuam, mas ligados ao tema da campanha; quadro de outro produto (achado do dia, por exemplo) pausa até a janela fechar.');
+  L.push('- Todo dia tem pelo menos um story de rotina ou de dica, para a sequência nunca ficar aleatória.');
+  L.push(`- Quantidade: ${modo === 'mini' || modo === 'lancamento' ? '10 a 20 stories por dia' : 'de 6 a 12 stories por dia, em 3 ou 4 momentos (manhã, meio do dia, tarde e noite); na campanha curta, mais no dia da oferta'}. Respeite os horários de pico da Carol (9h, 12h, 16h, 20h) e nada às 7h.`);
+  L.push('- Clickbait de 1 ou 2 frases no começo de cada sequência; nada de "tô sumidinha", "é isso", reclamação, fofoca, indireta ou vulnerabilidade que ainda não foi superada.');
+  L.push('- Texto curto e legível no meio da tela, com contraste; frase longa vira dois stories. Interação de verdade (enquete, quiz, caixinha, pergunta específica) a cada 3 ou 4 stories.');
+  L.push('- Fundo: foto ou vídeo real que casa com o texto. Fundo preto só se o texto for excelente; sem foto minha, indicar o que buscar no Pinterest ou no meu acervo.');
+  L.push('- Uma vez na semana: prova social (print de quem comprou ou de resultado, com nome e rosto borrados) e o pedido de ativar as notificações, gravando a tela de como ativa.');
+  L.push('- Dicas do webinário de 30 dias: nunca abrir caixinha no primeiro dia do ciclo; na caixinha, "curiosidade" em vez de "dúvida"; sem diminutivo quando o story é de autoridade; enquete com várias opções (1 a 5) para cutucar todas as dores e desejos; em vídeo, câmera parada e eu em movimento (tomando café, abrindo uma caixa) para reter; story único e resposta no direct aumentam visualização; conexão é leve, alegria vende.');
+  L.push('- Repost só com comentário meu por cima. Link de afiliada sempre sinalizado ("link de afiliada" ou "publi").');
+  L.push('');
+  L.push('## 4. Como e o que gravar (me oriente em cada story)');
+  L.push('- Para cada story diga: o que filmar ou fotografar, onde, enquadramento (fechado, médio ou aberto), se é câmera parada (frame estático) ou na mão, luz, se eu falo olhando pra câmera e o que falo, e qual foto minha usar (séria = autoridade, sorrindo = conexão, olhando pra câmera = CTA).');
+  L.push('- Regras de gravação da Carol: celular parado de preferência, nada de câmera tremida, luz boa e ambiente minimamente organizado; olhar firme pra câmera (vira o celular pra não se ver); fotos minhas atualizadas (últimos 3 meses).');
+  L.push('- **Roupa:** para cada dia, sugira o look e o porquê, pensando no público e nos compromissos do dia. A Carol diz que a vestimenta importa e no contexto profissional não cabe desleixo (não é sobre maquiagem); no nicho feminino a estética importa; roupa coerente com o que eu prego e com o público que eu quero. Em dia de autoridade, algo mais arrumado; em dia de conexão em casa, confortável e bonito, nunca desleixado.' + (m.semArrumese ? ' Nunca faça "arrume-se comigo": o look é só orientação de roupa pra mim, não vira pauta.' : ' Sugira um "arrume-se comigo" curto na semana se combinar com o público.'));
+  L.push('- No começo de cada dia, uma lista "gravar antes" com tudo que eu preciso captar (cenas, fotos, prints), na ordem do dia, pra eu gravar em lote.');
+  L.push('');
+  L.push('## 5. A minha semana');
+  L.push(`Como eu estou: ${estado.energia}.${estado.energia === 'Sem vontade de aparecer' ? ' Siga a Carol: ancore a semana em caixinhas, textos, visão de mundo, bastidor sem rosto e fotos que eu já tenho, com pouca fala pra câmera.' : estado.energia === 'Pouco tempo pra gravar' ? ' Priorize stories que eu gravo em lote, foto com texto e cenas curtas de câmera parada.' : ''}`);
+  L.push('');
+  L.push('| Dia | Agenda | Onde dá pra gravar |');
+  L.push('|---|---|---|');
+  dias.forEach(d => { const k = iso(d); const v = estado.dias[k] || {}; L.push(`| ${SEMANA_LONGA[d.getDay()]} ${br(k)}${esp[k] ? ' · ' + esp[k] : ''} | ${(v.agenda||'').replace(/\|/g,'/') || '—'} | ${(v.grav||[]).join(', ') || '—'} |`); });
+  L.push('');
+  if (vendas.length) {
+    L.push('**O que vender ou indicar:**');
+    vendas.forEach(v => L.push(`- ${v.nome} · ${v.tipo}${v.preco ? ' · R$ ' + v.preco : ''}${v.link ? ' · ' + v.link : ' · link [CONFIRMAR]'}${v.porque ? ' · ' + v.porque : ''}${v.empurrao ? ' · quero vender com ênfase' : ''}`));
+    L.push('');
+  } else { L.push('**O que vender:** nada definido. Mantenha só conexão, autoridade e o grupo/link fixo, se a marca tiver.'); L.push(''); }
+  if (datas.length || estado.temas) { L.push(`**Temas e datas do mês (não perder o timing):** ${[...datas, estado.temas].filter(Boolean).join('; ')}.`); L.push(''); }
+  if (estado.ideias && estado.ideias.trim()) { L.push(`**O que eu já pensei pra semana (use tudo, encaixe nos dias certos e no método; se algo for contra a Carol, me diga como ajustar no resumo):**`); L.push(estado.ideias.trim()); L.push(''); }
+  if (estado.conexao) { L.push(`**O que está acontecendo na minha vida:** ${estado.conexao}`); L.push(''); }
+  if (estado.ganchos) { L.push(`**Ganchos guardados:** ${estado.ganchos}`); L.push(''); }
+  if (estado.personagens) { L.push(`**Quem pode aparecer:** ${estado.personagens}.`); L.push(''); }
+  L.push('## 6. Entrega');
+  L.push('1. Me mostre primeiro um resumo da semana: o modo e por quê (de acordo com o que eu quero vender), o tema de cada dia, as narrativas de conexão, onde entra cada venda e a proporção conexão/autoridade/venda. Espere meu OK.');
+  L.push('2. Depois do OK, escreva os stories de cada dia em tabela: horário | momento | tipo (conexão, autoridade, rotina, dica, venda) | passo do método | tela (o que aparece e como gravar) | texto na tela | fala | interação | som | link.');
+  L.push('3. Passe o checklist da skill (08-checklist-revisao) e corrija antes de me entregar.');
+  L.push(`4. **Calendário:** salve a semana em JSON no formato do arquivo \`Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/Stories/FORMATO.md\` e rode \`python "Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/Stories/publicar_semana.py" <arquivo.json>\`. Ele confere o arquivo, grava a nota no vault e publica em negocioscreators.com/luanacaper/stories/calendario.html. Não coloque compromissos pessoais nem endereço no calendário, só o que eu vou postar e gravar.`);
+  L.push('5. Me responda com o link do calendário e o que ficou [CONFIRMAR].');
+  const txt = L.join('\n');
+  $('saida').textContent = txt;
+  $('cont').textContent = `${dias.length} dias · ${txt.length.toLocaleString('pt-BR')} caracteres`;
+  checar(dias, vendas, lanc);
+  return txt;
+}
+function checar(dias, vendas, lanc){
+  const itens = [];
+  const preenchidos = dias.filter(d => (estado.dias[iso(d)]||{}).agenda).length;
+  itens.push([preenchidos >= Math.min(5, dias.length), `Agenda preenchida em ${preenchidos} de ${dias.length} dias`]);
+  const gravaveis = dias.filter(d => ((estado.dias[iso(d)]||{}).grav||[]).length).length;
+  itens.push([gravaveis > 0, gravaveis ? `Onde gravar marcado em ${gravaveis} dias` : 'Marque onde dá pra gravar']);
+  if (lanc) itens.push([(estado.lancProduto || vendas.length) && estado.lancAbre && estado.lancFecha, 'Datas de abertura e fechamento da oferta']);
+  else itens.push([vendas.length > 0, vendas.length ? `${vendas.length} produto(s) pra indicar` : 'Nenhum produto: a semana fica só de conexão']);
+  itens.push([vendas.every(v => !v.empurrao || v.preco), 'Preço nos produtos com empurrão (decide o modo)']);
+  itens.push([vendas.every(v => v.link), vendas.every(v => v.link) ? 'Links preenchidos' : 'Falta link em algum produto']);
+  itens.push([!!(estado.ideias || estado.conexao || estado.ganchos), 'Assunto de conexão ou gancho da vida real']);
+  $('check').innerHTML = itens.map(([ok, t]) => `<li class="${ok ? '' : 'nao'}">${t}</li>`).join('');
+}
+function render(){ renderMarcas(); renderDias(); renderVendas(); renderDatas(); renderQuadros(); camposSimples(); gerar(); }
+function mudou(){ salvar(); render(); }
+
+$('addVenda').onclick = () => { estado.vendas.push({nome:'',tipo:TIPOS[0],link:'',porque:''}); mudou(); };
+$('limpar').onclick = () => { if (!confirm('Limpar a semana inteira?')) return; const marca = estado.marca; estado = JSON.parse(JSON.stringify(PADRAO)); estado.marca = marca; mudou(); toast('Semana limpa'); };
+$('copiar').onclick = $('copiar2').onclick = () => { const t = gerar(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Prompt copiado. Cole no Claude Code'), () => reserva(t)); };
+function reserva(t){ const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); toast('Prompt copiado'); } catch(e) { toast('Selecione e copie'); } a.remove(); }
+$('baixar').onclick = () => { const t = gerar(); const b = new Blob([t], {type:'text/markdown'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `prompt-stories-${estado.inicio}.md`; a.click(); URL.revokeObjectURL(a.href); };
+let tt; function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => el.hidden = true, 2200); }
+
+const raiz = document.documentElement;
+
+$('tema').onclick = () => {
+  const escuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  raiz.dataset.theme = escuro ? 'light' : 'dark';
+  try { localStorage.setItem('nc-tema', raiz.dataset.theme); } catch(e) {}
+};
+carregar(); render();
+</script>
+</body>
+</html>

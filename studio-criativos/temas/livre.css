@@ -1,0 +1,15 @@
+/* Tema Livre — para qualquer marca. Cores neutras de partida; as cores e fontes da marca
+   entram pelo próprio carrossel (aba Carrossel → cores e fontes do Google). */
+@import url("base.css");
+
+:root {
+  --tinta: #1F1F1F; --papel: #FFFFFF; --cinza: #EDEDED; --destaque: #E5486F; --branco: #FFFFFF;
+  --c-princ: var(--tinta); --c-dest: var(--destaque); --c-apoio: var(--cinza); --c-fundo: var(--papel); --c-tinta: var(--tinta); --c-veu: var(--tinta);
+  --f-titulo: "Inter"; --f-texto: "Inter"; --f-nota: "Inter";
+}
+.bg-tinta    { background: var(--tinta);    color: var(--papel); }
+.bg-papel    { background: var(--papel);    color: var(--tinta); }
+.bg-cinza    { background: var(--cinza);    color: var(--tinta); }
+.bg-destaque { background: var(--destaque); color: var(--papel); }
+
+.t-tinta { color: var(--tinta); } .t-papel { color: var(--papel); } .t-cinza { color: var(--cinza); } .t-destaque { color: var(--destaque); }

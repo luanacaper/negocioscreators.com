@@ -1,0 +1,45 @@
+Mês: Novembro/2026. Investimento Meta R$3.022,84; 220 leads no pixel (custo por lead R$13,74); 1.585 cliques no link; 1.314 visualizações da página (83% dos cliques); 17% das visualizações viram lead.
+Moskit (números do texto da Tatiana): 266 cadastros; 4 cálculos positivos em negociação somando R$46.410,11 (1,5% dos cadastros); 2 contratos assinados somando R$2.390,03 (0,75% dos cadastros); 230 perdidos; 30 ainda em atendimento. Custo por cálculo positivo R$755,71; custo por contrato R$1.511,42.
+Funil da HF Consultoria: lead → cálculo positivo em negociação (fase Fechamento) → contrato assinado. Cálculo positivo ainda não é venda. O valor do cálculo positivo é o valor do cálculo, não receita.
+Mês anterior (outubro/2026): investimento R$2.879,37; 228 leads; CPL R$12,63; 19 cálculos positivos; 3 contratos; custo por contrato R$959,79; 294 cadastros no Moskit. Variação: investimento 5,0%, leads -3,5%, CPL 8,8%, contratos -1.
+Atenção ao comparar perdidos: este mês foi lido em 02/12 (leads com semanas de atendimento); o mês anterior vem do fechamento da época.
+Campanha "🤖 | Andrômeda - Leads - Enfermeira - teste novo público": gastou de 01/11 a 30/11.
+Campanha "🤖 | Andrômeda - Leads - Enfermeira - teste novo público —posicionamento": gastou de 01/11 a 30/11.
+Campanha "Andrômeda - Leads - Médico - teste novo público —posicionamento — Cópia": gastou de 01/11 a 30/11.
+As campanhas rodaram em paralelo: 30 dias do período tiveram mais de uma campanha gastando ao mesmo tempo.
+Campanha "🤖 | Andrômeda - Leads - Enfermeira - teste novo público —posicionamento" (ACTIVE): R$1.801,90, 179 leads, CPL R$10,07, CTR 1,26%.
+Campanha "Andrômeda - Leads - Médico - teste novo público —posicionamento — Cópia" (ACTIVE): R$914,19, 13 leads, CPL R$70,32, CTR 1,45%.
+Campanha "🤖 | Andrômeda - Leads - Enfermeira - teste novo público" (ACTIVE): R$306,75, 28 leads, CPL R$10,96, CTR 1,57%.
+Criativo "Ad01": R$2.856,48, 210 leads, CPL R$13,60, CTR 1,31%, 1 contrato(s), R$2.856,48 por contrato.
+Criativo "Restituições para enfermeiros · criativo 04": R$89,73, 9 leads, CPL R$9,97, CTR 2,31%, 0 contrato(s).
+Criativo "Restituição enfermeiros plantonistas · criativo 01": R$73,59, 1 leads, CPL R$73,59, CTR 1,83%, 0 contrato(s).
+Motivos de perda (230 perdidos com motivo no Moskit): Parou de responder no atendimento 61 (27%); Sem retorno do cliente 52 (23%); Não possui restituição a receber 43 (19%); Não tem interesse 29 (13%); Oportunidade duplicada 23 (10%); Valor mínimo não atingido 19 (8%); Incompatível 3 (1%). Sem chance de virar contrato (não possui restituição ou duplicado): 66 (29%).
+Motivos no mês anterior: Não tem interesse 106 (45%); Valor mínimo não atingido 36 (15%); Não possui restituição a receber 36 (15%); Sem retorno do cliente 34 (14%); Oportunidade duplicada 18 (8%); Outros motivos 6 (3%).
+Público Médicos: 13 leads no Meta; nas planilhas do Moskit 12 cadastros: 0 cálculos positivos, 0 contratos, 12 perdidos (1 incompatíveis, que não são nem médico nem enfermeiro; 5 sem contato ou retorno, com profissão desconhecida; 6 perdidos após atendimento).
+Público Enfermeiros: 207 leads no Meta; nas planilhas do Moskit 190 cadastros: 2 cálculos positivos, 1 contratos, 187 perdidos (2 incompatíveis, que não são nem médico nem enfermeiro; 41 sem contato ou retorno, com profissão desconhecida; 144 perdidos após atendimento).
+Público Sem origem; nas planilhas do Moskit 34 cadastros: 2 cálculos positivos, 1 contratos, 31 perdidos (0 incompatíveis, que não são nem médico nem enfermeiro; 6 sem contato ou retorno, com profissão desconhecida; 25 perdidos após atendimento).
+Profissão registrada nos leads qualificados: Tec. radiologia 1.
+A profissão só é registrada nos leads que a equipe consegue atender e não vem nos perdidos: não afirme quantos leads são médicos nem quantos são enfermeiros; separe só incompatíveis (confirmado), sem contato (desconhecido) e perdidos após atendimento.
+Perdas do criativo "Ad01": 190 perdidos, principal motivo Parou de responder no atendimento com 48 (25%).
+Perdas do criativo "Sem origem": 31 perdidos, principal motivo Parou de responder no atendimento com 13 (42%).
+Perdas do criativo "Restituições para enfermeiros · criativo 04": 8 perdidos, principal motivo Valor mínimo não atingido com 2 (25%).
+Fase em que os perdidos pararam (230 no CSV): 68 (30%) já tinham passado da fase Entrada; 36 deles saíram como "não possui restituição a receber"; 57 já estavam na fase Cálculo ou além. 31 perdidos sem origem registrada (UTM vazia).
+Origem registrada no Moskit: 2 dos 4 cálculos positivos listados e 1 dos 2 contratos listados têm origem; 2 cálculos positivos e 1 contratos estão sem origem registrada.
+Cálculo positivo em negociação: M. R. M. Pompeu (Enfermeira), entrou em 04/11, cálculo de R$16.768,22, origem não registrada.
+Cálculo positivo em negociação: L. C. O. Marquines (Técnico(a) de enfermagem), entrou em 06/11, cálculo de R$10.040,22, origem não registrada.
+Cálculo positivo em negociação: B. R. M. Talacio (Téc em radiologia), entrou em 08/11, cálculo de R$18.600,64, origem: Ad01.
+Cálculo positivo em negociação: L. N. Souza (Técnico(a) de enfermagem), entrou em 19/11, cálculo de R$1.001,03, origem: Ad01.
+Contrato M. A. O. Rocha (Tec. radiologia), assinado em 17/11, origem não registrada, valor R$1.224,51.
+Contrato S. F. Cruz (Enfermeira), assinado em 27/11, origem: Ad01, valor R$1.165,52.
+2 de 2 contratos listados têm valor lançado no Moskit.
+Orçamento: média R$100,76 por dia; teto diário combinado R$96 e mensal R$2.900, vale desde 07/10; 21 dos 30 dias com teto ficaram acima do teto diário; maior gasto diário R$150,96 em 25/11; o total gasto neste período sob o teto passou do teto mensal em R$122,84.
+R$900 do teto mensal são só para a campanha de médicos.
+Retorno da gestora do cliente: Muitos contratos de valor pequeno estão vindo de técnicos em enfermagem. A ideia é atingir médicos e enfermeiros, que têm contratos maiores.
+Próximos passos já decididos e executados (não sugira o contrário): Campanha nova do zero, só para médicos e enfermeiros, a partir de 02/12 Página passou a levar direto para o WhatsApp, sem página de obrigado Desativada a campanha com leads que não são enfermeiros nem técnicos
+Faixa etária 35-44 recebeu 29% do gasto.
+Semana 01/11 – 01/11: R$116,03, 5 leads, CPL R$23,21, 5 perdidos entrados, 0 contratos assinados.
+Semana 02/11 – 08/11: R$697,77, 60 leads, CPL R$11,63, 64 perdidos entrados, 0 contratos assinados.
+Semana 09/11 – 15/11: R$698,66, 56 leads, CPL R$12,48, 65 perdidos entrados, 0 contratos assinados.
+Semana 16/11 – 22/11: R$594,47, 40 leads, CPL R$14,86, 53 perdidos entrados, 1 contratos assinados.
+Semana 23/11 – 29/11: R$801,31, 50 leads, CPL R$16,03, 36 perdidos entrados, 1 contratos assinados.
+Semana 30/11 – 30/11: R$114,60, 9 leads, CPL R$12,73, 7 perdidos entrados, 0 contratos assinados.

@@ -1,0 +1,37 @@
+{
+ "chave": "2026-11-30",
+ "rotulo": "30/11 a 06/12",
+ "ini": "2026-11-30",
+ "fim": "2026-12-06",
+ "arquivo": "semana-2026-11-30.html",
+ "kpi": {
+  "investido": 706.61,
+  "leads": 59,
+  "cpl": 11.976440677966101,
+  "impressoes": 24308,
+  "alcance": 17992,
+  "cliquesLink": 387,
+  "lpv": 321,
+  "moskitLeads": 79,
+  "contratos": 0,
+  "positivos": 1,
+  "valorPositivos": 3217.25,
+  "valorContratos": null,
+  "perdidos": 57,
+  "emAtendimento": 21,
+  "custoContrato": null,
+  "custoPositivo": 706.61,
+  "conv": 0,
+  "convPositivo": 1.2658227848101267
+ },
+ "propostas": 0,
+ "publicado": "2026-12-09T17:29:03.464Z",
+ "textoPadrao": false,
+ "avisoNarrativa": null,
+ "divergencias": [
+  "cálculos positivos: texto 1 × CSV 0"
+ ],
+ "ajustes": {
+  "retorno": "O único cálculo positivo da semana veio da campanha de enfermeiros, com o público novo. A campanha de médicos chegou numa médica, mas o cálculo deu negativo: ela tem só um local de trabalho, e a restituição exige mais de um vínculo e renda acima de R$ 8 mil. A Tatiana acha válido manter a campanha de médicos, porque ela chegou no público desejado. Falta chegar em quem atua em mais de um local."
+ }
+}

@@ -1,0 +1,19 @@
+/* Tema Looks (@luhcaper, carrosséis de looks/afiliação) — capa e CTA branco + rosa, Playfair Display itálico. */
+@import url("base.css");
+
+:root {
+  --rosa: #F57FAE; --rosa-claro: #F9B8D0; --branco: #FFFFFF; --vinho: #280C19;
+  --c-princ: var(--rosa); --c-dest: var(--rosa); --c-apoio: var(--rosa-claro); --c-fundo: var(--branco); --c-tinta: var(--vinho); --c-veu: var(--vinho);
+  --f-titulo: "Playfair Display"; --f-texto: "Playfair Display"; --f-nota: "Playfair Display"; --peso-titulo: 900;
+}
+.manchete, .titulo, .numero { font-style: italic; }
+.manchete { font-size: 130px; letter-spacing: -.05em; }
+.nota { font-style: italic; font-weight: 500; font-size: 50px; }
+.sombra { text-shadow: 0 2px 14px rgba(40, 12, 25, .75); }
+
+.bg-rosa       { background: var(--rosa);       color: var(--branco); }
+.bg-rosa-claro { background: var(--rosa-claro); color: var(--vinho); }
+.bg-branco     { background: var(--branco);     color: var(--vinho); }
+.bg-vinho      { background: var(--vinho);      color: var(--branco); }
+
+.t-rosa { color: var(--rosa); } .t-rosa-claro { color: var(--rosa-claro); } .t-branco { color: var(--branco); } .t-vinho { color: var(--vinho); }

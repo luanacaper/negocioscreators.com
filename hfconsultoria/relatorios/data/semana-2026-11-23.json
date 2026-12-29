@@ -1,0 +1,55 @@
+{
+ "chave": "2026-11-23",
+ "rotulo": "23/11 a 29/11",
+ "ini": "2026-11-23",
+ "fim": "2026-11-29",
+ "arquivo": "semana-2026-11-23.html",
+ "kpi": {
+  "investido": 801.31,
+  "leads": 50,
+  "cpl": 16.0262,
+  "impressoes": 26657,
+  "alcance": 20297,
+  "cliquesLink": 353,
+  "lpv": 294,
+  "moskitLeads": 60,
+  "contratos": 0,
+  "positivos": 0,
+  "valorPositivos": null,
+  "valorContratos": null,
+  "perdidos": 25,
+  "emAtendimento": 35,
+  "custoContrato": null,
+  "custoPositivo": null,
+  "conv": 0,
+  "convPositivo": 0
+ },
+ "propostas": 0,
+ "publicado": "2026-12-02T14:39:33.631Z",
+ "textoPadrao": false,
+ "avisoNarrativa": null,
+ "divergencias": [],
+ "ajustes": {
+  "retorno": "Muitos contratos de valor pequeno estão vindo de técnicos em enfermagem. A ideia é atingir médicos e enfermeiros, que têm contratos maiores.",
+  "titulo": "Próximos passos (já executados, aguardando retorno para avaliar)",
+  "pontos": [
+   {
+    "titulo": "Campanha nova, só para médicos e enfermeiros",
+    "texto": "Começamos do zero uma campanha só para médicos e enfermeiros, para rodar a partir de 02/12. O objetivo são contratos de valor maior."
+   },
+   {
+    "titulo": "Página direto para o WhatsApp",
+    "texto": "A página de captura passou a levar o lead direto para o WhatsApp, sem página de obrigado."
+   },
+   {
+    "titulo": "Campanha com leads desqualificados desativada",
+    "texto": "Desativamos a campanha que, pelo que a Tatiana mostrou, entregava leads que não são enfermeiros nem técnicos."
+   }
+  ],
+  "proximos": [
+   "Campanha nova do zero, só para médicos e enfermeiros, a partir de 02/12",
+   "Página passou a levar direto para o WhatsApp, sem página de obrigado",
+   "Desativada a campanha com leads que não são enfermeiros nem técnicos"
+  ]
+ }
+}
